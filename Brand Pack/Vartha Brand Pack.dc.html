@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  body { margin: 0; background: #F4F3F0; color: #1B1A18; -webkit-font-smoothing: antialiased; }
+  a { color: #A8762A; text-decoration: none; }
+  a:hover { color: #1B1A18; }
+</style>
+</helmet>
+
+<div style="font-family: Spectral, Georgia, serif; background: #F4F3F0; color: #1B1A18; padding: 0 0 96px;">
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: 96px 40px 72px; display: flex; flex-direction: column; gap: 40px;">
+    <div style="display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap;">
+      <div style="width: 96px; height: 96px; border: 4.5px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 3px; flex: none;">
+        <div style="background: #F4F3F0;"></div><div style="background: #F4F3F0;"></div>
+        <div style="background: #F4F3F0; padding: 14%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+        <div style="background: #F4F3F0;"></div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 72px; line-height: 0.9; letter-spacing: 0.14em; padding-left: 0.14em;">VARTHA</div>
+        <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 17px; letter-spacing: 0.24em; color: #A8762A; padding-left: 0.24em;">THE SCIENCE OF PROSPERITY</div>
+      </div>
+    </div>
+    <div style="height: 1px; background: #D9D6CF;"></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px;">
+      <p style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 34ch; text-wrap: pretty;">Brand pack — the fourth quarter. A square ruled into four with the lower-left quarter filled: not all of knowledge, one branch of it, the material one.</p>
+      <div style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: #6E6A62;">
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E4E1DA; padding-bottom: 6px;"><span>Mark</span><span style="color: #1B1A18;">1b — division of knowledge</span></div>
+        <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #E4E1DA; padding-bottom: 6px;"><span>Issue</span><span style="color: #1B1A18;">v1.0 · September 2026</span></div>
+        <div style="display: flex; justify-content: space-between;"><span>Scope</span><span style="color: #1B1A18;">Mark, colour, type, applications</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #EDE8DC; padding: 72px 0;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 56px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62;">01 — THE MARK</div>
+        <h2 style="margin: 0; font-family: 'EB Garamond', Garamond, serif; font-weight: 400; font-size: 40px; line-height: 1.1;">One quarter of a whole</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #45423C; max-width: 42ch; text-wrap: pretty;">In the Arthashastra a ruler masters four vidyās; vārttā is the fourth — the material branch, the one that concerns money. The mark states the position rather than the idea: the lower-left quarter, where the ground is, filled in.</p>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #45423C; max-width: 42ch; text-wrap: pretty;">It is the most austere of the three studies and the most modern-feeling. It survives being stamped, embossed, or set at 16px.</p>
+      </div>
+      <div style="display: flex; justify-content: center; align-items: center; background: #F4F3F0; border: 1px solid #D9D6CF; padding: 56px 24px;">
+        <div style="width: 200px; height: 200px; border: 9.38px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6.25px;">
+          <div style="background: #F4F3F0;"></div><div style="background: #F4F3F0;"></div>
+          <div style="background: #F4F3F0; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+          <div style="background: #F4F3F0;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ showConstruction }}" hint-placeholder-val="{{ true }}">
+  <section style="max-width: 1040px; margin: 0 auto; padding: 72px 40px;">
+    <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">02 — CONSTRUCTION &amp; CLEAR SPACE</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px;">
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="position: relative; background: #FFFFFF; border: 1px solid #D9D6CF; padding: 40px; display: flex; justify-content: center;">
+          <div style="position: relative; width: 160px; height: 160px;">
+            <div style="position: absolute; inset: 0; border: 8px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8px;">
+              <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+              <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+              <div style="background: #FFFFFF;"></div>
+            </div>
+            <div style="position: absolute; inset: -24px; border: 1px dashed #C6A15E;"></div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6A62;">Clear space equals one quarter of the mark's width on all sides. Nothing enters it — no type, no rule, no image edge.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 40px; display: flex; justify-content: center; align-items: center; gap: 20px;">
+          <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="width: 160px; height: 160px; border: 7.5px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 5px;">
+              <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+              <div style="background: #FFFFFF; padding: 14%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+              <div style="background: #FFFFFF;"></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: #6E6A62;">
+              <div><span style="color: #1B1A18;">3u</span> outer rule</div>
+              <div><span style="color: #1B1A18;">2u</span> cross</div>
+              <div><span style="color: #1B1A18;">28u</span> cell</div>
+              <div><span style="color: #1B1A18;">4u</span> inset</div>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6A62;">Drawn on a 64-unit square and never redrawn: a 3-unit rule outside, a 2-unit cross inside, four 28-unit cells, the quarter inset 4 units. The outer rule is always heavier than the cross.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 40px; display: flex; justify-content: center; align-items: flex-end; gap: 28px;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 16px; height: 16px; border: 1.25px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
+              <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+              <div style="background: #BE8B33;"></div><div style="background: #FFFFFF;"></div>
+            </div>
+            <span style="font-size: 12px; color: #6E6A62;">16 px</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 24px; height: 24px; border: 1.25px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px;">
+              <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+              <div style="background: #FFFFFF; padding: 12%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+              <div style="background: #FFFFFF;"></div>
+            </div>
+            <span style="font-size: 12px; color: #6E6A62;">24 px</span>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 10px;">
+            <div style="width: 44px; height: 44px; border: 2.06px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.38px;">
+              <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+              <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+              <div style="background: #FFFFFF;"></div>
+            </div>
+            <span style="font-size: 12px; color: #6E6A62;">44 px</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #6E6A62;">At 16 px the inset is dropped and the quarter fills its cell — the cut version. Below 16 px the mark is not used.</p>
+      </div>
+    </div>
+  </section>
+  </sc-if>
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: 0 40px 72px;">
+    <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">03 — LOCKUPS</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+
+      <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 44px; display: flex; flex-direction: column; gap: 28px; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 52px; height: 52px; border: 2.44px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.63px; flex: none;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 34px; line-height: 1; letter-spacing: 0.16em; padding-left: 0.16em;">VARTHA</div>
+            <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 11px; letter-spacing: 0.22em; color: #A8762A; padding-left: 0.22em;">THE SCIENCE OF PROSPERITY</div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62;">Primary horizontal — default for documents, sites, statements.</div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 44px; display: flex; flex-direction: column; gap: 28px; justify-content: space-between; align-items: center;">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 20px;">
+          <div style="width: 52px; height: 52px; border: 2.44px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.63px;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 30px; line-height: 1; letter-spacing: 0.18em; padding-left: 0.18em;">VARTHA</div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; align-self: stretch;">Stacked — for square formats, seals, and covers.</div>
+      </div>
+
+      <div style="background: #1B1A18; padding: 44px; display: flex; flex-direction: column; gap: 28px; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 20px;">
+          <div style="width: 52px; height: 52px; border: 2.44px solid #F4F3F0; background: #F4F3F0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.63px; flex: none;">
+            <div style="background: #1B1A18;"></div><div style="background: #1B1A18;"></div>
+            <div style="background: #1B1A18; padding: 13%;"><div style="width: 100%; height: 100%; background: #D9A247;"></div></div>
+            <div style="background: #1B1A18;"></div>
+          </div>
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 34px; line-height: 1; letter-spacing: 0.16em; padding-left: 0.16em; color: #F4F3F0;">VARTHA</div>
+        </div>
+        <div style="font-size: 13px; color: #A5A098;">Reversed — gold lifts to #D9A247 on ink so the quarter stays legible.</div>
+      </div>
+
+      <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 44px; display: flex; flex-direction: column; gap: 28px; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 24px;">
+          <div style="width: 52px; height: 52px; border: 2.44px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.63px; flex: none;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+          <div style="width: 52px; height: 52px; border: 2.44px solid #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; background: #1B1A18; gap: 1.63px; flex: none;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #1B1A18;"></div><div style="background: #FFFFFF;"></div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62;">Mark alone — gold, or ink-only for single-colour stamping, embossing and fax-grade print.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #EDE8DC; padding: 72px 0;">
+    <div style="max-width: 1040px; margin: 0 auto; padding: 0 40px;">
+      <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">04 — COLOUR</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px;">
+        <div style="display: flex; flex-direction: column;">
+          <div style="height: 150px; background: #1B1A18;"></div>
+          <div style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px;">
+            <div style="font-size: 16px;">Ink</div>
+            <div style="font-size: 13px; color: #6E6A62;">#1B1A18 · text, rules, mark</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="height: 150px; background: #BE8B33;"></div>
+          <div style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px;">
+            <div style="font-size: 16px;">Gold</div>
+            <div style="font-size: 13px; color: #6E6A62;">#BE8B33 · the quarter only</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="height: 150px; background: #F4F3F0; border: 1px solid #D9D6CF;"></div>
+          <div style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px;">
+            <div style="font-size: 16px;">Paper</div>
+            <div style="font-size: 13px; color: #6E6A62;">#F4F3F0 · default ground</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="height: 150px; background: #EDE8DC;"></div>
+          <div style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px;">
+            <div style="font-size: 16px;">Cream</div>
+            <div style="font-size: 13px; color: #6E6A62;">#EDE8DC · second ground</div>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column;">
+          <div style="height: 150px; background: #6E6A62;"></div>
+          <div style="padding: 14px 0; display: flex; flex-direction: column; gap: 3px;">
+            <div style="font-size: 16px;">Slate</div>
+            <div style="font-size: 13px; color: #6E6A62;">#6E6A62 · captions, labels</div>
+          </div>
+        </div>
+      </div>
+      <p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #45423C; max-width: 62ch;">Gold is a quantity, not a mood: one quarter of one mark, or a single rule. It never sets type at paragraph size, never fills a panel, never appears twice on a screen. On ink grounds it lifts to #D9A247 to hold contrast.</p>
+    </div>
+  </section>
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: 72px 40px;">
+    <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">05 — TYPE</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px;">
+      <div style="display: flex; flex-direction: column; gap: 26px;">
+        <div style="display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #E4E1DA; padding-bottom: 22px;">
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 56px; line-height: 1;">EB Garamond</div>
+          <div style="font-size: 14px; color: #6E6A62;">Wordmark, display, small caps labels. Letterspaced 0.14–0.24em when set in caps.</div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-size: 44px; line-height: 1.1;">Spectral</div>
+          <div style="font-size: 14px; color: #6E6A62;">Running text and figures, 300–500. Old-style numerals throughout: ₹ 1,84,20,500.</div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="display: flex; gap: 20px; align-items: baseline; border-bottom: 1px solid #E4E1DA; padding-bottom: 14px;">
+          <div style="font-size: 12px; color: #6E6A62; width: 76px; flex: none;">Display</div>
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 40px; line-height: 1.05;">One quarter of a whole</div>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-bottom: 1px solid #E4E1DA; padding-bottom: 14px;">
+          <div style="font-size: 12px; color: #6E6A62; width: 76px; flex: none;">Section</div>
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em;">03 — LOCKUPS</div>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline; border-bottom: 1px solid #E4E1DA; padding-bottom: 14px;">
+          <div style="font-size: 12px; color: #6E6A62; width: 76px; flex: none;">Body</div>
+          <div style="font-size: 17px; line-height: 1.6;">Prosperity here is a structure of parts you can count, not a single rising number.</div>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: baseline;">
+          <div style="font-size: 12px; color: #6E6A62; width: 76px; flex: none;">Figure</div>
+          <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 34px; letter-spacing: 0.02em;">₹ 1,84,20,500</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: 0 40px 72px;">
+    <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">06 — IN USE</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; align-items: start;">
+
+      <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 40px; display: flex; flex-direction: column; align-items: center; gap: 18px;">
+        <div style="width: 132px; height: 132px; border-radius: 30px; background: #1B1A18; display: flex; align-items: center; justify-content: center;">
+          <div style="width: 62px; height: 62px; border: 2.91px solid #F4F3F0; background: #F4F3F0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.94px;">
+            <div style="background: #1B1A18;"></div><div style="background: #1B1A18;"></div>
+            <div style="background: #1B1A18; padding: 13%;"><div style="width: 100%; height: 100%; background: #D9A247;"></div></div>
+            <div style="background: #1B1A18;"></div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62;">App icon — mark reversed, no wordmark.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="background: #FFFFFF; border: 1px solid #D9D6CF; padding: 28px; display: flex; flex-direction: column; gap: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 26px; height: 26px; border: 1.25px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1px; flex: none;">
+                <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+                <div style="background: #FFFFFF; padding: 12%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+                <div style="background: #FFFFFF;"></div>
+              </div>
+              <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 19px; letter-spacing: 0.18em; padding-left: 0.18em;">VARTHA</div>
+            </div>
+            <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 12px; letter-spacing: 0.16em; color: #6E6A62;">STATEMENT 04 / 26</div>
+          </div>
+          <div style="height: 1px; background: #E4E1DA;"></div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 16px;">
+            <div style="font-size: 16px; color: #6E6A62;">Net worth</div>
+            <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 30px;">₹ 1,84,20,500</div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62;">Statement header — mark at 26 px, wordmark at cap height, figure right-aligned.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 18px;">
+        <div style="background: #EDE8DC; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 172px;">
+          <div style="width: 34px; height: 34px; border: 1.59px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.06px;">
+            <div style="background: #EDE8DC;"></div><div style="background: #EDE8DC;"></div>
+            <div style="background: #EDE8DC; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #EDE8DC;"></div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <div style="font-size: 16px;">Aditi Raghavan</div>
+            <div style="font-size: 13px; color: #6E6A62;">Principal, Private Wealth</div>
+            <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 11px; letter-spacing: 0.2em; color: #A8762A; margin-top: 8px;">VARTHA</div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62;">Card — cream ground, mark top-left, one gold instance only.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1040px; margin: 0 auto; padding: 0 40px;">
+    <div style="font-family: 'EB Garamond', Garamond, serif; font-size: 13px; letter-spacing: 0.2em; color: #6E6A62; margin-bottom: 28px;">07 — RULED OUT</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px;">
+      <div style="border: 1px solid #D9D6CF; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+        <div style="width: 56px; height: 56px; border: 2.63px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.75px;">
+          <div style="background: #BE8B33;"></div><div style="background: #FFFFFF;"></div>
+          <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+          <div style="background: #BE8B33;"></div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; text-align: center;">Never more than one quarter filled.</div>
+      </div>
+      <div style="border: 1px solid #D9D6CF; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+        <div style="width: 56px; height: 56px; border: 2.63px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.75px; transform: rotate(45deg);">
+          <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+          <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+          <div style="background: #FFFFFF;"></div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; text-align: center;">Never rotated — the filled quarter is the lower left, always.</div>
+      </div>
+      <div style="border: 1px solid #D9D6CF; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+        <div style="width: 56px; height: 56px; border-radius: 14px; border: 2.63px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.75px; overflow: hidden;">
+          <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+          <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33; border-radius: 3px;"></div></div>
+          <div style="background: #FFFFFF;"></div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; text-align: center;">Never rounded or softened.</div>
+      </div>
+      <div style="border: 1px solid #D9D6CF; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 40px; height: 40px; border: 1.88px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.25px; flex: none;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 13%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+          <div style="font-family: Helvetica, Arial, sans-serif; font-size: 17px; font-weight: 700;">VARTHA</div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; text-align: center;">Never reset the wordmark in another face.</div>
+      </div>
+      <div style="border: 1px solid #D9D6CF; background: #FFFFFF; padding: 28px; display: flex; flex-direction: column; gap: 18px; align-items: center;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 56px; height: 56px; border: 1.5px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 14%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+          <div style="width: 56px; height: 56px; border: 6px solid #1B1A18; background: #1B1A18; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px;">
+            <div style="background: #FFFFFF;"></div><div style="background: #FFFFFF;"></div>
+            <div style="background: #FFFFFF; padding: 14%;"><div style="width: 100%; height: 100%; background: #BE8B33;"></div></div>
+            <div style="background: #FFFFFF;"></div>
+          </div>
+        </div>
+        <div style="font-size: 13px; color: #6E6A62; text-align: center;">Never redraw the rules at another weight, and never make the cross as heavy as the frame — scale the supplied files instead.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showConstruction&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showConstruction: this.props.showConstruction ?? true };
+  }
+}
+</script>
+</body>
+</html>
