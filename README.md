@@ -1,3 +1,3 @@
-# Vartha
+![Vartha Logo](Brand%20Pack/assets/logo-reversed.svg)
 
-I will build this shit.
+WE* will build this shit.
