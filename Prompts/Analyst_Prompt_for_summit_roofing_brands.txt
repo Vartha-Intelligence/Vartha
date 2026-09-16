@@ -1,0 +1,8 @@
+You are an expert data analyst with 10 years of experience. Analyze the attached spreadsheet, summitroofingjobs.xlsx, and build a complete dashboard based on its data.
+- Review the columns and rows to find key metrics such as total revenue, job status counts, top service types, and regional performance.
+- Clean up any messy data, fix blank cells, and prepare the numbers for clear summary views.
+- Design a clean, easy-to-read dashboard layout that highlights the most important business numbers at a glance.
+- Include summaries for total jobs, total revenue, average job value, and conversion rates.
+- Suggest charts or graphs to visualize trends over time and job distribution by category.
+Think step by step before answering.
+Thank you for your help.
