@@ -1,0 +1,344 @@
+{
+  "app/demo/page.tsx": {
+    "mtime": 1789633748.6831276,
+    "seen": 1789639767.2035065,
+    "ast_hash": "421d67a88a1a62c9db320f052931797f",
+    "semantic_hash": "421d67a88a1a62c9db320f052931797f"
+  },
+  "app/layout.tsx": {
+    "mtime": 1789633437.00641,
+    "seen": 1789639767.2035098,
+    "ast_hash": "7af30b246fbee7aff48884445cd3f42d",
+    "semantic_hash": "7af30b246fbee7aff48884445cd3f42d"
+  },
+  "app/page.tsx": {
+    "mtime": 1789633709.3141735,
+    "seen": 1789639767.203511,
+    "ast_hash": "9e1ca94405961ceb69544f4f8d6c45b5",
+    "semantic_hash": "9e1ca94405961ceb69544f4f8d6c45b5"
+  },
+  "components.json": {
+    "mtime": 1789633399.8884354,
+    "seen": 1789639767.2035117,
+    "ast_hash": "d425e6b5b66690a994e59067c2ff5b71",
+    "semantic_hash": "d425e6b5b66690a994e59067c2ff5b71"
+  },
+  "components/brand/mark.tsx": {
+    "mtime": 1789633548.7293334,
+    "seen": 1789639767.2035124,
+    "ast_hash": "1bd6af14e74f6112b9bf1572c3aba13b",
+    "semantic_hash": "1bd6af14e74f6112b9bf1572c3aba13b"
+  },
+  "components/dashboard/charts.tsx": {
+    "mtime": 1789633573.8403163,
+    "seen": 1789639767.203513,
+    "ast_hash": "ac79dc1ad1c07388146c4c26cbce1d1e",
+    "semantic_hash": "ac79dc1ad1c07388146c4c26cbce1d1e"
+  },
+  "components/dashboard/dashboard-preview.tsx": {
+    "mtime": 1789633614.1512842,
+    "seen": 1789639767.2035136,
+    "ast_hash": "6010c496116292c6c4be4d07ccc7997f",
+    "semantic_hash": "6010c496116292c6c4be4d07ccc7997f"
+  },
+  "components/demo/demo-view.tsx": {
+    "mtime": 1789633746.0411308,
+    "seen": 1789639767.203514,
+    "ast_hash": "101c5d4fa8f0f0cfdd840ed8ad590181",
+    "semantic_hash": "101c5d4fa8f0f0cfdd840ed8ad590181"
+  },
+  "components/sections/after-dashboard.tsx": {
+    "mtime": 1789633675.6022127,
+    "seen": 1789639767.2035146,
+    "ast_hash": "e21bccfa830d38c874e997c1c755f544",
+    "semantic_hash": "e21bccfa830d38c874e997c1c755f544"
+  },
+  "components/sections/demo-teaser.tsx": {
+    "mtime": 1789633665.031225,
+    "seen": 1789639767.203515,
+    "ast_hash": "d8f1398c15f109eef22b0a5fa52f8b6e",
+    "semantic_hash": "d8f1398c15f109eef22b0a5fa52f8b6e"
+  },
+  "components/sections/faq.tsx": {
+    "mtime": 1789633685.4332013,
+    "seen": 1789639767.203516,
+    "ast_hash": "2acad6bd308150f5b26a3853449662e4",
+    "semantic_hash": "2acad6bd308150f5b26a3853449662e4"
+  },
+  "components/sections/footer.tsx": {
+    "mtime": 1789633704.0411797,
+    "seen": 1789639767.2035165,
+    "ast_hash": "394f55dd302f8a4928ad78dc82676791",
+    "semantic_hash": "394f55dd302f8a4928ad78dc82676791"
+  },
+  "components/sections/grow-section.tsx": {
+    "mtime": 1789633691.655194,
+    "seen": 1789639767.203517,
+    "ast_hash": "aa74aa5ded8829b83be3680ae325e910",
+    "semantic_hash": "aa74aa5ded8829b83be3680ae325e910"
+  },
+  "components/sections/hero.tsx": {
+    "mtime": 1789633639.0952551,
+    "seen": 1789639767.2035177,
+    "ast_hash": "aa0c4e8b47f964eb9b8a30b7ba3bcf97",
+    "semantic_hash": "aa0c4e8b47f964eb9b8a30b7ba3bcf97"
+  },
+  "components/sections/how-it-works.tsx": {
+    "mtime": 1789633658.8112323,
+    "seen": 1789639767.2035182,
+    "ast_hash": "4031a7e434d8ad1bb19edbbdb436a61e",
+    "semantic_hash": "4031a7e434d8ad1bb19edbbdb436a61e"
+  },
+  "components/sections/how-we-work.tsx": {
+    "mtime": 1789633680.486207,
+    "seen": 1789639767.2035184,
+    "ast_hash": "20aebfaf5409f3ac0d78631d63b755c0",
+    "semantic_hash": "20aebfaf5409f3ac0d78631d63b755c0"
+  },
+  "components/sections/nav.tsx": {
+    "mtime": 1789633632.0292635,
+    "seen": 1789639767.2035189,
+    "ast_hash": "70d7d98e55971113318193d0cbd140ad",
+    "semantic_hash": "70d7d98e55971113318193d0cbd140ad"
+  },
+  "components/ui/accordion.tsx": {
+    "mtime": 1789633461.4073932,
+    "seen": 1789639767.2035198,
+    "ast_hash": "96e45b2495413c4ca0520698d2b80f29",
+    "semantic_hash": "96e45b2495413c4ca0520698d2b80f29"
+  },
+  "components/ui/badge.tsx": {
+    "mtime": 1789633469.120388,
+    "seen": 1789639767.2035203,
+    "ast_hash": "de1252bc22844559cb99b0b680794aa5",
+    "semantic_hash": "de1252bc22844559cb99b0b680794aa5"
+  },
+  "components/ui/button.tsx": {
+    "mtime": 1789633442.7994058,
+    "seen": 1789639767.2035208,
+    "ast_hash": "946df121b1417943bf3a2383a1197d43",
+    "semantic_hash": "946df121b1417943bf3a2383a1197d43"
+  },
+  "components/ui/generative-tree-utils/generative-tree-source.ts": {
+    "mtime": 1789632226.0,
+    "seen": 1789639767.2035215,
+    "ast_hash": "fdc0f0e956047b64a08512f7c3634da3",
+    "semantic_hash": "fdc0f0e956047b64a08512f7c3634da3"
+  },
+  "components/ui/generative-tree.tsx": {
+    "mtime": 1789631692.0,
+    "seen": 1789639767.203522,
+    "ast_hash": "c591b101e528a443b8b16bb2f61ba3d8",
+    "semantic_hash": "c591b101e528a443b8b16bb2f61ba3d8"
+  },
+  "components/ui/scroll-expansion-hero.tsx": {
+    "mtime": 1789639028.5833218,
+    "seen": 1789639767.203523,
+    "ast_hash": "4495515b06f4285dfcfa475a144f6406",
+    "semantic_hash": "4495515b06f4285dfcfa475a144f6406"
+  },
+  "components/ui/select.tsx": {
+    "mtime": 1789633450.8914003,
+    "seen": 1789639767.2035234,
+    "ast_hash": "82caf59bf6c6e9c9cffd055ffe87d22a",
+    "semantic_hash": "82caf59bf6c6e9c9cffd055ffe87d22a"
+  },
+  "components/ui/tabs.tsx": {
+    "mtime": 1789633455.531397,
+    "seen": 1789639767.2035239,
+    "ast_hash": "4d65ecea0e0f11a1a4cc8ad6d84f1049",
+    "semantic_hash": "4d65ecea0e0f11a1a4cc8ad6d84f1049"
+  },
+  "data/demo-data.json": {
+    "mtime": 1789633511.433359,
+    "seen": 1789639767.2035244,
+    "ast_hash": "bafcd1410c12780c3d4bc6408bbf1c6d",
+    "semantic_hash": "bafcd1410c12780c3d4bc6408bbf1c6d"
+  },
+  "data/demo-data.ts": {
+    "mtime": 1789633543.3873372,
+    "seen": 1789639767.2035248,
+    "ast_hash": "551dc72984e5bc440b6136aaa7b087c2",
+    "semantic_hash": "551dc72984e5bc440b6136aaa7b087c2"
+  },
+  "demo/demo-data.json": {
+    "mtime": 1789631906.0,
+    "seen": 1789639767.2035253,
+    "ast_hash": "bafcd1410c12780c3d4bc6408bbf1c6d",
+    "semantic_hash": "bafcd1410c12780c3d4bc6408bbf1c6d"
+  },
+  "eslint.config.mjs": {
+    "mtime": 1789633302.7840648,
+    "seen": 1789639767.2035258,
+    "ast_hash": "dfa1f5f6a7037bf39dc510f30b180002",
+    "semantic_hash": "dfa1f5f6a7037bf39dc510f30b180002"
+  },
+  "lib/utils.ts": {
+    "mtime": 1789633424.9374182,
+    "seen": 1789639767.2035267,
+    "ast_hash": "d9837f38cc05303254571985e3164050",
+    "semantic_hash": "d9837f38cc05303254571985e3164050"
+  },
+  "next.config.ts": {
+    "mtime": 1789633797.274071,
+    "seen": 1789639767.2035272,
+    "ast_hash": "7d9fdc34b3e1a2f60f745ead3d1ecb83",
+    "semantic_hash": "7d9fdc34b3e1a2f60f745ead3d1ecb83"
+  },
+  "package.json": {
+    "mtime": 1789638590.4507086,
+    "seen": 1789639767.203528,
+    "ast_hash": "46c299e9e74acebb5f3f6c995eee1289",
+    "semantic_hash": "46c299e9e74acebb5f3f6c995eee1289"
+  },
+  "postcss.config.mjs": {
+    "mtime": 1789633302.7840307,
+    "seen": 1789639767.2035284,
+    "ast_hash": "239f3ebf717465dc636818a1a619398d",
+    "semantic_hash": "239f3ebf717465dc636818a1a619398d"
+  },
+  "tsconfig.json": {
+    "mtime": 1789633302.7839646,
+    "seen": 1789639767.203529,
+    "ast_hash": "02fc19ad21338c2ab820a70136310db4",
+    "semantic_hash": "02fc19ad21338c2ab820a70136310db4"
+  },
+  "01-claude-design-prompt.md": {
+    "mtime": 1789632460.0,
+    "seen": 1789639767.2035294,
+    "ast_hash": "541d4325ba3212733bd34a4af096b28a",
+    "semantic_hash": "541d4325ba3212733bd34a4af096b28a"
+  },
+  "02-website-brief.md": {
+    "mtime": 1789632458.0,
+    "seen": 1789639767.2035303,
+    "ast_hash": "6711330af63ea9261732dcd764b9a403",
+    "semantic_hash": "6711330af63ea9261732dcd764b9a403"
+  },
+  "03-dashboard-demo-spec.md": {
+    "mtime": 1789632320.0,
+    "seen": 1789639767.2035308,
+    "ast_hash": "ea706ccc6aa6cfc1a36e59b3b9d8dc46",
+    "semantic_hash": "ea706ccc6aa6cfc1a36e59b3b9d8dc46"
+  },
+  "04-build-and-integration.md": {
+    "mtime": 1789632456.0,
+    "seen": 1789639767.2035313,
+    "ast_hash": "940362382d6e42b6bd8e1ad21fde62d7",
+    "semantic_hash": "940362382d6e42b6bd8e1ad21fde62d7"
+  },
+  "README.md": {
+    "mtime": 1789632478.0,
+    "seen": 1789639767.2035317,
+    "ast_hash": "fb23cd0cbb2370099d47058250efdd81",
+    "semantic_hash": "fb23cd0cbb2370099d47058250efdd81"
+  },
+  "app/icon.svg": {
+    "mtime": 1789633550.982054,
+    "seen": 1789639767.2035322,
+    "ast_hash": "80a0cdb8ba1d52d619e8b85620379847",
+    "semantic_hash": "80a0cdb8ba1d52d619e8b85620379847"
+  },
+  "brand/vartha-app-icon.svg": {
+    "mtime": 1789631766.0,
+    "seen": 1789639767.2035327,
+    "ast_hash": "80a0cdb8ba1d52d619e8b85620379847",
+    "semantic_hash": "80a0cdb8ba1d52d619e8b85620379847"
+  },
+  "brand/vartha-logo-dark.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035334,
+    "ast_hash": "88493ef217d8c41fcbeaf0f293567a83",
+    "semantic_hash": "88493ef217d8c41fcbeaf0f293567a83"
+  },
+  "brand/vartha-mark-dark.svg": {
+    "mtime": 1789631766.0,
+    "seen": 1789639767.2035341,
+    "ast_hash": "c78f5980329eb16142bb41cbe3044c6c",
+    "semantic_hash": "c78f5980329eb16142bb41cbe3044c6c"
+  },
+  "brand/vartha-mark-light.svg": {
+    "mtime": 1789631766.0,
+    "seen": 1789639767.2035353,
+    "ast_hash": "36ad5c11a2af712f0b1ce1cb00a7c4d2",
+    "semantic_hash": "36ad5c11a2af712f0b1ce1cb00a7c4d2"
+  },
+  "brand/vartha-mark.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.203536,
+    "ast_hash": "7378cf98777f351ebb6e1304ebf5cbac",
+    "semantic_hash": "7378cf98777f351ebb6e1304ebf5cbac"
+  },
+  "public/art/fjord-mountains.webp": {
+    "mtime": 1789633508.1543612,
+    "seen": 1789639767.2035367,
+    "ast_hash": "1fbbaf9e7c18dc6609fe5f9a3acd56bb",
+    "semantic_hash": "1fbbaf9e7c18dc6609fe5f9a3acd56bb"
+  },
+  "public/art/gleaners-hills.webp": {
+    "mtime": 1789633502.5413651,
+    "seen": 1789639767.2035372,
+    "ast_hash": "1c13cd7ceb827b2d73944f90623c0f8f",
+    "semantic_hash": "1c13cd7ceb827b2d73944f90623c0f8f"
+  },
+  "public/art/hero-harvest.webp": {
+    "mtime": 1789633496.6213691,
+    "seen": 1789639767.2035377,
+    "ast_hash": "9c184477397ddc837d2195acce8ddfcb",
+    "semantic_hash": "9c184477397ddc837d2195acce8ddfcb"
+  },
+  "public/vartha-app-icon.svg": {
+    "mtime": 1789633553.4350545,
+    "seen": 1789639767.2035382,
+    "ast_hash": "80a0cdb8ba1d52d619e8b85620379847",
+    "semantic_hash": "80a0cdb8ba1d52d619e8b85620379847"
+  },
+  "references/component-hero-halfway.png": {
+    "mtime": 1789632466.0,
+    "seen": 1789639767.2035387,
+    "ast_hash": "40f272de7c72f6a0dc7663fa557e6618",
+    "semantic_hash": "40f272de7c72f6a0dc7663fa557e6618"
+  },
+  "references/component-hero-start.png": {
+    "mtime": 1789632466.0,
+    "seen": 1789639767.2035391,
+    "ast_hash": "434fa1b49601728184519a29aa14775d",
+    "semantic_hash": "434fa1b49601728184519a29aa14775d"
+  },
+  "references/component-tree.png": {
+    "mtime": 1789632466.0,
+    "seen": 1789639767.2035396,
+    "ast_hash": "5c78961350530ea175afc5ec39e632ee",
+    "semantic_hash": "5c78961350530ea175afc5ec39e632ee"
+  },
+  "references/zen-01-hero.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035403,
+    "ast_hash": "c8ed28b629992b9f921a75c28e3e0800",
+    "semantic_hash": "c8ed28b629992b9f921a75c28e3e0800"
+  },
+  "references/zen-02-hero-media.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035408,
+    "ast_hash": "a95d3fb6e99c25b13fd179ade21da91a",
+    "semantic_hash": "a95d3fb6e99c25b13fd179ade21da91a"
+  },
+  "references/zen-03-feature-list.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035413,
+    "ast_hash": "3846f3768939975b40116f0709bd0bff",
+    "semantic_hash": "3846f3768939975b40116f0709bd0bff"
+  },
+  "references/zen-04-core-values.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035418,
+    "ast_hash": "7277d34460166c22edd835b01ca01b8d",
+    "semantic_hash": "7277d34460166c22edd835b01ca01b8d"
+  },
+  "references/zen-05-footer.png": {
+    "mtime": 1789631282.0,
+    "seen": 1789639767.2035422,
+    "ast_hash": "e99308e13c240f931630eed04ac8e242",
+    "semantic_hash": "e99308e13c240f931630eed04ac8e242"
+  }
+}

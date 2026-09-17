@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Vartha design tokens. Sampled from the supplied logo files (17 Sep 2026). */
+@theme {
+  /* Surfaces (dark is the default, like zen-browser.app) */
+  --color-night: #1a1917; /* page background, from logo */
+  --color-night-2: #232220; /* cards, nav on scroll */
+  --color-night-3: #2e2d2a; /* raised / active card */
+  --color-line: #3a3935; /* hairlines on dark */
+
+  /* Text on dark */
+  --color-cream: #f3f1ec; /* primary text, logo lines */
+  --color-ash: #a09e97; /* secondary text */
+
+  /* Accent */
+  --color-brass: #e1ad66; /* accent on dark */
+  --color-brass-deep: #b68235; /* accent on light surfaces */
+
+  /* Light band (footer) */
+  --color-parchment: #e6e2d6;
+  --color-ink: #201f1d; /* text on parchment */
+
+  /* Dashboard chart series, fixed order */
+  --color-series-1: #ba8530;
+  --color-series-2: #2e9e86;
+  --color-series-3: #6a8fe8;
+  --color-series-4: #d25f45;
+
+  /* Status (reserved, always with icon + label) */
+  --color-good: #4caf7a;
+  --color-warn: #e3b341;
+  --color-bad: #e5534b;
+
+  /* Type */
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-frame: 1.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-cream);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+.animate-accordion-down {
+  animation: accordion-down 0.25s ease-out;
+}
+.animate-accordion-up {
+  animation: accordion-up 0.25s ease-out;
+}
