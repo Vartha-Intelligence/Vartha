@@ -10,9 +10,9 @@ const newsreader = Newsreader({
 });
 
 export const metadata: Metadata = {
-  title: "Vartha — Done-for-you revenue dashboards",
+  title: "Vartha | Business intelligence and automation, done for you",
   description:
-    "Your Stripe, QuickBooks and HubSpot numbers on one live screen, saved to your phone like an app.",
+    "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

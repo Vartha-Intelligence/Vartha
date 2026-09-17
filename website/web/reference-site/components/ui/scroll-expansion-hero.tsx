@@ -1,0 +1,203 @@
+"use client";
+
+// ScrollExpandMedia (21st.dev), lean Vartha version.
+// v2 changes: no framer-motion (CSS transitions instead), video or custom `media` only
+// (image and YouTube branches removed), stronger dim at the start so the title reads.
+// Kept from v1: media slot, titleLead/titleTail, keyboard support, reduced motion,
+// skip button, "scrollexpand:expand" and "resetSection" window events.
+// Use it once, as the first section of the page. It holds page scroll until expanded.
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+
+export interface ScrollExpandMediaProps {
+  media?: ReactNode;
+  mediaSrc?: string;
+  posterSrc?: string;
+  bgImageSrc: string;
+  titleLead: ReactNode;
+  titleTail: ReactNode;
+  date?: string;
+  scrollToExpand?: string;
+  skipLabel?: string;
+  textClassName?: string;
+  children?: ReactNode;
+}
+
+export default function ScrollExpandMedia({
+  media,
+  mediaSrc,
+  posterSrc,
+  bgImageSrc,
+  titleLead,
+  titleTail,
+  date,
+  scrollToExpand,
+  skipLabel,
+  textClassName = "text-cream",
+  children,
+}: ScrollExpandMediaProps) {
+  const [progress, setProgress] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const [mobile, setMobile] = useState(false);
+  const progressRef = useRef(0);
+  const expandedRef = useRef(false);
+  const touchY = useRef(0);
+
+  useEffect(() => {
+    const set = (next: number) => {
+      const p = Math.min(Math.max(next, 0), 1);
+      progressRef.current = p;
+      setProgress(p);
+      if (p >= 1) {
+        expandedRef.current = true;
+        setExpanded(true);
+      }
+    };
+    const collapse = (to = progressRef.current) => {
+      expandedRef.current = false;
+      setExpanded(false);
+      set(to);
+    };
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) set(1);
+
+    const atTop = () => window.scrollY <= 5;
+    const wheel = (e: WheelEvent) => {
+      if (expandedRef.current) {
+        if (e.deltaY < 0 && atTop()) {
+          e.preventDefault();
+          collapse();
+        }
+        return;
+      }
+      e.preventDefault();
+      set(progressRef.current + e.deltaY * 0.0009);
+    };
+    const touchStart = (e: TouchEvent) => {
+      touchY.current = e.touches[0].clientY;
+    };
+    const touchMove = (e: TouchEvent) => {
+      if (!touchY.current) return;
+      const y = e.touches[0].clientY;
+      const dy = touchY.current - y;
+      if (expandedRef.current) {
+        if (dy < -20 && atTop()) {
+          e.preventDefault();
+          collapse();
+        }
+        return;
+      }
+      e.preventDefault();
+      set(progressRef.current + dy * (dy < 0 ? 0.008 : 0.005));
+      touchY.current = y;
+    };
+    const touchEnd = () => {
+      touchY.current = 0;
+    };
+    const key = (e: KeyboardEvent) => {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName ?? "")) return;
+      const fwd = ["ArrowDown", "PageDown", " "].includes(e.key);
+      const back = ["ArrowUp", "PageUp"].includes(e.key);
+      if (!expandedRef.current && (fwd || back)) {
+        e.preventDefault();
+        set(progressRef.current + (fwd ? 0.2 : -0.2));
+      } else if (expandedRef.current && back && atTop()) {
+        e.preventDefault();
+        collapse(0.8);
+      }
+    };
+    const scroll = () => {
+      if (!expandedRef.current) window.scrollTo(0, 0);
+    };
+    const expand = () => set(1);
+    const reset = () => {
+      if (!reduce) collapse(0);
+    };
+    const resize = () => setMobile(window.innerWidth < 768);
+    resize();
+
+    const opts = { passive: false } as const;
+    const pairs: [Window, string, EventListener, AddEventListenerOptions?][] = [
+      [window, "wheel", wheel as EventListener, opts],
+      [window, "touchstart", touchStart as EventListener, opts],
+      [window, "touchmove", touchMove as EventListener, opts],
+      [window, "touchend", touchEnd],
+      [window, "keydown", key as EventListener],
+      [window, "scroll", scroll],
+      [window, "resize", resize],
+      [window, "scrollexpand:expand", expand],
+      [window, "resetSection", reset],
+    ];
+    pairs.forEach(([t, n, f, o]) => t.addEventListener(n, f, o));
+    return () => pairs.forEach(([t, n, f]) => t.removeEventListener(n, f));
+  }, []);
+
+  const w = 300 + progress * (mobile ? 650 : 1250);
+  const h = 400 + progress * (mobile ? 200 : 400);
+  const shift = progress * (mobile ? 180 : 150);
+  const fade = "transition-opacity duration-700";
+
+  return (
+    <div className="overflow-x-hidden">
+      <section className="relative flex min-h-[100dvh] flex-col items-center">
+        <div className="absolute inset-0 z-0" style={{ opacity: 1 - progress }}>
+          <Image src={bgImageSrc} alt="" fill priority sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-black/30" />
+        </div>
+
+        <div className="container relative z-10 mx-auto flex flex-col items-center">
+          <div className="relative flex h-[100dvh] w-full flex-col items-center justify-center">
+            <div
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl"
+              style={{ width: w, height: h, maxWidth: "95vw", maxHeight: "85vh", boxShadow: "0 0 50px rgba(0,0,0,.35)" }}
+            >
+              <div className="relative h-full w-full overflow-hidden rounded-2xl">
+                {media ?? (
+                  <video
+                    src={mediaSrc}
+                    poster={posterSrc}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="h-full w-full object-cover"
+                  />
+                )}
+                {/* dim at the start so the title reads over the media, gone when expanded */}
+                <div className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 0.6 * (1 - progress) }} />
+              </div>
+              <div className={`relative z-10 mt-4 flex flex-col items-center text-center ${textClassName}`}>
+                {date && <p className="text-2xl" style={{ transform: `translateX(-${shift}vw)` }}>{date}</p>}
+                {scrollToExpand && (
+                  <p className="font-medium opacity-70" style={{ transform: `translateX(${shift}vw)` }}>{scrollToExpand}</p>
+                )}
+              </div>
+            </div>
+
+            <h1 className={`relative z-10 flex flex-col items-center gap-4 text-center text-5xl leading-none tracking-tight md:text-7xl lg:text-8xl ${textClassName}`}>
+              <span className="block" style={{ transform: `translateX(-${shift}vw)` }}>{titleLead}</span>
+              <span className="block" style={{ transform: `translateX(${shift}vw)` }}>{titleTail}</span>
+            </h1>
+
+            {skipLabel && !expanded && (
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event("scrollexpand:expand"))}
+                className={`absolute bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-full border border-white/20 bg-black/30 px-4 py-2 text-sm backdrop-blur ${textClassName}`}
+              >
+                {skipLabel}
+              </button>
+            )}
+          </div>
+
+          <div className={`w-full px-6 py-10 md:px-16 lg:py-16 ${fade}`} style={{ opacity: expanded ? 1 : 0 }}>
+            {children}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export { ScrollExpandMedia };

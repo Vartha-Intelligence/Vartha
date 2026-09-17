@@ -1,80 +1,43 @@
 import { ArrowRight } from "lucide-react";
 
 import { Mark } from "@/components/brand/mark";
+import { BOOKING_URL } from "@/lib/content";
 
-const COLUMNS = [
-  {
-    title: "Product",
-    links: [
-      { label: "How it works", href: "#how-it-works" },
-      { label: "Live demo", href: "/demo" },
-      { label: "After the dashboard", href: "#after-the-dashboard" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "The name", href: "#the-name" },
-      { label: "Contact", href: "#book-a-call" },
-      { label: "Email", href: "mailto:hello@vartha.co" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [{ label: "Privacy", href: "/privacy" }],
-  },
+const LINKS = [
+  { label: "Demos", href: "#see-it" },
+  { label: "Services", href: "#services" },
+  { label: "How it works", href: "#how" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Privacy", href: "/privacy" },
 ];
 
 export function Footer() {
   return (
-    <footer id="book-a-call" className="relative overflow-hidden bg-parchment text-ink">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-20 md:px-8 md:pt-28">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <footer className="relative z-10 overflow-hidden bg-parchment text-ink">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 py-20">
+        <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <h2 className="font-display text-5xl leading-none tracking-tight text-ink md:text-7xl">
-              VARTHA
-            </h2>
-            <p className="mt-4 max-w-md text-sm text-ink/70">
-              Done-for-you revenue dashboards and follow-up for owner-run businesses.
-            </p>
+            <p className="font-display text-7xl tracking-tight md:text-9xl">VARTHA</p>
+            <p className="mt-4 max-w-md text-ink/70">Business intelligence and automation, done for you.</p>
           </div>
-          <a
-            href="mailto:hello@vartha.co?subject=Book%20a%2020-minute%20call"
-            className="inline-flex h-12 w-fit items-center gap-2 rounded-[10px] bg-ink px-6 text-sm font-medium text-parchment hover:bg-ink/90"
-          >
-            Book a call <ArrowRight className="size-4" />
+          <a href={BOOKING_URL} className="btn bg-ink text-parchment hover:bg-black">
+            Book a call <ArrowRight size={18} />
           </a>
         </div>
-
-        <div className="mt-16 grid grid-cols-2 gap-8 border-t border-ink/10 pt-10 sm:grid-cols-3 md:max-w-lg">
-          {COLUMNS.map((col) => (
-            <div key={col.title}>
-              <p className="text-xs font-medium uppercase tracking-wider text-ink/50">
-                {col.title}
-              </p>
-              <ul className="mt-3 space-y-2">
-                {col.links.map((l) => (
-                  <li key={l.label}>
-                    <a href={l.href} className="text-sm text-ink/80 hover:text-ink">
-                      {l.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-ink/15 pt-8 text-sm text-ink/70">
+          {LINKS.map((l) => (
+            <a key={l.label} href={l.href} className="link-draw on-light">
+              {l.label}
+            </a>
           ))}
         </div>
-
-        <p className="mt-16 text-xs text-ink/50">© 2026 Vartha</p>
+        <p className="mt-6 text-sm text-ink/50">© 2026 Vartha</p>
       </div>
-
-      <div className="pointer-events-none absolute -bottom-24 -right-24 opacity-90 md:-bottom-40 md:-right-40">
-        <Mark
-          className="size-[220px] md:size-[380px]"
-          lineColor="#201F1D"
-          squareColor="#B68235"
-        />
-      </div>
+      <Mark
+        className="pointer-events-none absolute -bottom-10 -right-10 size-32 opacity-90 sm:-bottom-16 sm:-right-16 sm:size-48 md:-bottom-40 md:-right-40 md:size-[380px]"
+        lineColor="#201F1D"
+        squareColor="#B68235"
+      />
     </footer>
   );
 }

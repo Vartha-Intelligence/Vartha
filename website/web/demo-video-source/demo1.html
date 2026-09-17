@@ -1,0 +1,257 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Vartha demo 1: live dashboard</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.row2 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px; }
+.chart { height: 318px; padding: 20px 22px; }
+.legend { position: absolute; right: 22px; top: 18px; display: flex; gap: 18px; font-size: 12px; color: var(--ash); }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 2px solid var(--s1); vertical-align: middle; margin-right: 6px; }
+.legend i.ly { border-top: 2px dashed var(--ash); }
+.tip { position: absolute; padding: 10px 12px; border-radius: 10px; background: var(--night3); border: 1px solid var(--line); font-size: 12px; color: var(--ash); white-space: nowrap; z-index: 5; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+.tip b { display: block; color: var(--cream); font-size: 16px; font-weight: 600; margin-top: 2px; }
+.bars { padding: 20px 22px; height: 318px; }
+.bar { display: grid; grid-template-columns: 92px 1fr 44px; align-items: center; gap: 10px; height: 44px; font-size: 13px; color: var(--ash); }
+.bar .tr { height: 14px; border-radius: 4px; background: rgba(243,241,236,.04); position: relative; }
+.bar .fl { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 4px 4px 0; background: var(--s1); }
+.bar .n { text-align: right; color: var(--cream); font-weight: 500; }
+.feed { height: 248px; padding: 18px 22px; }
+.item { position: absolute; left: 22px; right: 22px; height: 44px; display: flex; align-items: center; gap: 14px; font-size: 14px; border-bottom: 1px solid rgba(58,57,53,.6); }
+.item .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--night3); flex: none; }
+.item .chip { font-size: 11px; color: var(--ash); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; }
+.item .amt { margin-left: auto; font-weight: 600; }
+.item .tm { width: 70px; text-align: right; color: var(--dim); font-size: 12px; }
+.alerts { height: 248px; padding: 18px 20px; }
+.alert { position: absolute; left: 20px; right: 20px; top: 52px; border-radius: 14px; border: 1px solid rgba(229,83,75,.35); background: rgba(229,83,75,.07); padding: 16px; }
+.alert .t { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 15px; }
+.alert p { color: var(--ash); font-size: 13px; margin: 8px 0 14px 30px; }
+.btn { margin-left: 30px; display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 10px; background: var(--cream); color: #1A1917; font-weight: 600; font-size: 14px; }
+.ok { position: absolute; left: 20px; right: 20px; top: 52px; border-radius: 14px; border: 1px solid rgba(76,175,122,.35); background: rgba(76,175,122,.08); padding: 16px; opacity: 0; }
+.ok .t { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 15px; }
+.ok p { color: var(--ash); font-size: 13px; margin: 8px 0 0 30px; }
+.spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--brass); }
+</style></head>
+<body>
+<div class="stage">
+  <div class="win" id="win">
+    <div class="chrome"><i></i><i></i><i></i><div class="url">🔒 your-business.dashboard</div></div>
+    <aside class="side">
+      <div class="brand"><svg width="22" height="22" viewBox="0 0 60 60"><rect x="1.5" y="1.5" width="57" height="57" fill="none" stroke="#F3F1EC" stroke-width="4"/><path d="M30 3 V57 M3 30 H57" stroke="#F3F1EC" stroke-width="3"/><rect x="6" y="35" width="19" height="19" fill="#E1AD66"/></svg>VARTHA</div>
+      <nav class="nav">
+        <a class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+        <a><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>Revenue</a>
+        <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>Leads</a>
+        <a id="navAuto"><svg viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2"/></svg>Automations<span class="badge" id="autoDot" style="background:var(--good);opacity:0">ON</span></a>
+        <a><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>Alerts<span class="badge" id="alertBadge" style="opacity:0">1</span></a>
+      </nav>
+      <div class="srcs"><h6>Connected</h6>
+        <div class="src"><span class="dot"></span>Stripe<span class="st">synced</span></div>
+        <div class="src"><span class="dot"></span>QuickBooks<span class="st">synced</span></div>
+        <div class="src"><span class="dot"></span>HubSpot<span class="st">synced</span></div>
+        <div class="src"><span class="dot"></span>Google Sheet<span class="st">synced</span></div>
+      </div>
+    </aside>
+    <section class="main">
+      <div class="hdr">
+        <div><h1>Overview</h1><p>September, month to date</p></div>
+        <div style="display:flex;align-items:center">
+          <div class="seg"><span>7D</span><span>30D</span><span class="on">12M</span></div>
+          <div class="pill" id="sync"><span class="spin" id="spin"></span><span class="d" id="syncDot" style="display:none"></span><span id="syncTxt">Syncing your tools…</span></div>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="card kpi"><h5>Revenue this month</h5><div class="v" id="k0">$0</div><div class="c up" id="c0">↑ 13% vs last year</div></div>
+        <div class="card kpi"><h5>New leads</h5><div class="v" id="k1">0</div><div class="c up" id="c1">↑ 8%</div></div>
+        <div class="card kpi"><h5>Jobs booked</h5><div class="v" id="k2">0</div><div class="c up" id="c2">↑ 11%</div></div>
+        <div class="card kpi"><h5>Calls missed after 6pm</h5><div class="v" id="k3" style="color:var(--bad)">0</div><div class="c" id="c3" style="color:var(--ash)">≈ $20,900 in jobs</div></div>
+      </div>
+      <div class="row2">
+        <div class="card chart" id="chartCard"><h5>Revenue, last 12 months</h5>
+          <div class="legend"><span><i></i>This year</span><span><i class="ly"></i>Last year</span></div>
+          <svg id="chart" width="100%" height="260" style="margin-top:14px;overflow:visible"></svg>
+          <div class="tip" id="tip" style="opacity:0"></div>
+        </div>
+        <div class="card bars" id="barsCard"><h5 style="margin-bottom:14px">Leads by source</h5><div id="bars"></div></div>
+      </div>
+      <div class="row2" style="margin-bottom:0">
+        <div class="card feed" id="feed"><h5>Live activity</h5></div>
+        <div class="card alerts" id="alertsCard"><h5>Alerts</h5>
+          <div class="alert" id="alert"><div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E5534B" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>31 calls missed after 6pm</div>
+            <p>That's roughly $20,900 in jobs this month.</p><span class="btn" id="btn">Turn on Voice AI <span>→</span></span></div>
+          <div class="ok" id="ok"><div class="t"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4CAF7A" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>Voice AI is on</div>
+            <p>After-hours calls are now answered and booked automatically.</p></div>
+        </div>
+      </div>
+    </section>
+    <div class="toast" id="toast" style="top:auto;bottom:34px;right:44px"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4CAF7A" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><b>New payment +$3,180</b><small>Stripe · just now</small></div></div>
+  </div>
+  <div class="ring"></div>
+  <div class="cursor"></div>
+  <div class="fade"></div>
+</div>
+<script src="common.js"></script>
+<script>
+(async () => {
+await document.fonts.ready;
+const DURATION = 14;
+$('.cursor').innerHTML = CURSOR_SVG;
+
+// ---------- chart ----------
+const TY = [96, 92, 88, 101, 108, 104, 112, 118, 126, 131, 137, 142];
+const LY = [84, 82, 80, 86, 90, 92, 95, 99, 104, 108, 110, 113];
+const MONTHS = ['Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
+const svg = $('#chart');
+const W = svg.getBoundingClientRect().width, H = 260, PL = 46, PB = 26, PT = 8;
+const X = (i) => PL + (i / 11) * (W - PL - 8);
+const Y = (v) => PT + (1 - v / 160) * (H - PB - PT);
+let g = '';
+for (const v of [0, 40, 80, 120, 160]) {
+  g += `<line x1="${PL}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#3A3935" stroke-width="1" ${v ? 'stroke-dasharray="2 4"' : ''}/>`;
+  g += `<text x="${PL - 10}" y="${Y(v) + 4}" fill="#6E6C66" font-size="11" text-anchor="end">$${v}k</text>`;
+}
+MONTHS.forEach((m, i) => { g += `<text x="${X(i)}" y="${H - 6}" fill="#6E6C66" font-size="11" text-anchor="middle">${m}</text>`; });
+const path = (arr) => arr.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+const area = path(TY) + ` L${X(11)},${Y(0)} L${X(0)},${Y(0)} Z`;
+g += `<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#BA8530" stop-opacity=".28"/><stop offset="1" stop-color="#BA8530" stop-opacity="0"/></linearGradient>
+<clipPath id="clip"><rect id="clipR" x="0" y="0" width="0" height="${H}"/></clipPath></defs>`;
+g += `<g clip-path="url(#clip)"><path d="${area}" fill="url(#ga)"/><path d="${path(LY)}" fill="none" stroke="#A09E97" stroke-width="1.5" stroke-dasharray="5 5" opacity=".8"/><path d="${path(TY)}" fill="none" stroke="#BA8530" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+g += `<line id="xh" y1="${PT}" y2="${H - PB}" stroke="#A09E97" stroke-width="1" opacity="0"/><circle id="dotTY" r="5" fill="#BA8530" stroke="#232220" stroke-width="2" opacity="0"/><circle id="dotLY" r="4" fill="#A09E97" stroke="#232220" stroke-width="2" opacity="0"/>`;
+g += `<text id="endLbl" x="${X(11) - 4}" y="${Y(142) - 12}" fill="#F3F1EC" font-size="12" text-anchor="end" opacity="0">$142k</text>`;
+svg.innerHTML = g;
+
+// ---------- bars ----------
+const LEADS = [['Google', 118], ['Phone', 96], ['Website', 52], ['Referrals', 41], ['Social', 35]];
+$('#bars').innerHTML = LEADS.map(([k, v]) => `<div class="bar"><span>${k}</span><div class="tr"><div class="fl" style="width:0"></div></div><span class="n">0</span></div>`).join('');
+
+// ---------- feed ----------
+const FEED = [
+  ['Payment received', 'Stripe', '+$3,180', 'just now', '#4CAF7A', 'M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6'],
+  ['New lead from website form', 'HubSpot', '', '2 min ago', '#6A8FE8', 'M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8'],
+  ['Invoice paid', 'QuickBooks', '+$1,240', '14 min ago', '#4CAF7A', 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5'],
+  ['Missed call, 9:42 pm', 'Phone', '', '38 min ago', '#E5534B', 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'],
+];
+const feed = $('#feed');
+FEED.forEach(([txt, src, amt, tm, col, d]) => {
+  const el = document.createElement('div');
+  el.className = 'item';
+  el.innerHTML = `<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></span><span>${txt}</span><span class="chip">${src}</span><span class="amt" style="color:${amt ? '#F3F1EC' : 'transparent'}">${amt || '.'}</span><span class="tm">${tm}</span>`;
+  feed.appendChild(el);
+});
+const items = $$('.item');
+
+// ---------- cursor path (computed from layout) ----------
+const cr = $('#chartCard').getBoundingClientRect();
+const sr = svg.getBoundingClientRect();
+const btnC = center($('#btn'));
+const P = (i, v) => [sr.left + X(i), sr.top + Y(v)];
+const CURSOR = [
+  [0, [1500, 980]], [4.6, [1250, 760]],
+  [5.4, P(3, 101)], [7.8, P(10, 150)], [8.8, [1180, 700]],
+  [10.3, [btnC[0] + 30, btnC[1] + 60]], [11.0, btnC], [12.6, btnC], [13.6, [btnC[0] - 120, btnC[1] + 120]],
+];
+const CLICKS = [11.3];
+
+function render(t) {
+  loopFade(t, DURATION);
+  // window entrance
+  const e = easeOut(prog(t, 0.1, 1.1));
+  $('#win').style.transform = `translateY(${(1 - e) * 30}px) scale(${0.97 + 0.03 * e})`;
+
+  // sync sources one by one
+  $$('.src').forEach((s, i) => {
+    const on = t > 0.7 + i * 0.3;
+    s.querySelector('.dot').style.background = on ? '#4CAF7A' : '#3A3935';
+    s.querySelector('.dot').style.boxShadow = on ? `0 0 0 ${4 * (1 - prog(t, 0.7 + i * 0.3, 1.3 + i * 0.3))}px rgba(76,175,122,.35)` : 'none';
+    s.querySelector('.st').style.opacity = on ? 1 : 0;
+    s.style.color = on ? '#F3F1EC' : '#A09E97';
+  });
+  const synced = t > 1.9;
+  $('#spin').style.display = synced ? 'none' : 'block';
+  $('#spin').style.transform = `rotate(${t * 540}deg)`;
+  $('#syncDot').style.display = synced ? 'block' : 'none';
+  $('#syncDot').style.boxShadow = `0 0 0 ${3 + 3 * Math.sin(t * 5)}px rgba(76,175,122,.18)`;
+  $('#syncTxt').textContent = synced ? 'Synced just now' : 'Syncing your tools…';
+
+  // KPIs count up
+  const kv = [94480, 412, 268, 31];
+  kv.forEach((v, i) => {
+    const p = easeOut(prog(t, 1.9 + i * 0.2, 3.3 + i * 0.2));
+    $('#k' + i).textContent = i === 0 ? money(v * p) : Math.round(v * p).toLocaleString('en-US');
+    $('#c' + i).style.opacity = prog(t, 3.0 + i * 0.2, 3.5 + i * 0.2);
+  });
+
+  // chart draw
+  const dp = ease(prog(t, 2.4, 5.0));
+  $('#clipR').setAttribute('width', PL - 4 + dp * (W - PL + 12));
+  $('#endLbl').setAttribute('opacity', prog(t, 4.9, 5.3));
+
+  // crosshair follows cursor across months 5.4 -> 7.8
+  const hov = prog(t, 5.3, 5.5) * (1 - prog(t, 7.9, 8.2));
+  const fi = kf(t, [[5.4, 3], [7.8, 10]]);
+  const i0 = Math.round(fi);
+  const x = X(i0);
+  $('#xh').setAttribute('x1', x); $('#xh').setAttribute('x2', x); $('#xh').setAttribute('opacity', hov * 0.6);
+  $('#dotTY').setAttribute('cx', x); $('#dotTY').setAttribute('cy', Y(TY[i0])); $('#dotTY').setAttribute('opacity', hov);
+  $('#dotLY').setAttribute('cx', x); $('#dotLY').setAttribute('cy', Y(LY[i0])); $('#dotLY').setAttribute('opacity', hov);
+  const tip = $('#tip');
+  tip.style.opacity = hov;
+  const diff = Math.round((TY[i0] / LY[i0] - 1) * 100);
+  tip.innerHTML = `${MONTHS[i0]} ${i0 < 3 ? 2025 : 2026}<b>$${TY[i0]},000</b><span style="color:#4CAF7A">↑ ${diff}% vs last year</span>`;
+  tip.style.left = (sr.left - cr.left + x + 16) + 'px';
+  tip.style.top = (sr.top - cr.top + Y(TY[i0]) - 20) + 'px';
+
+  // bars
+  $$('.bar').forEach((b, i) => {
+    const p = easeOut(prog(t, 3.0 + i * 0.15, 4.4 + i * 0.15));
+    b.querySelector('.fl').style.width = (LEADS[i][1] / 118) * 100 * p + '%';
+    b.querySelector('.n').textContent = Math.round(LEADS[i][1] * p);
+  });
+
+  // toast in 4.0-6.2 (only first activity)
+  const tp = easeOut(prog(t, 3.8, 4.4)) * (1 - ease(prog(t, 6.0, 6.5)));
+  reveal($('#toast'), tp, 0, 40);
+
+  // feed: items slide in from top, newest first (reverse order of arrival)
+  const arrivals = [6.2, 7.0, 7.8, 8.6]; // item 3 arrives first ... item 0 last
+  const order = [3, 2, 1, 0];
+  order.forEach((idx, k) => {
+    const el = items[idx];
+    const a = arrivals[k];
+    const p = easeOut(prog(t, a, a + 0.45));
+    // how many items arrived after this one -> push down
+    let pushed = 0;
+    for (let j = k + 1; j < 4; j++) pushed += easeOut(prog(t, arrivals[j], arrivals[j] + 0.45));
+    el.style.top = (46 + pushed * 46) + 'px';
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * -14}px)`;
+  });
+
+  // alert
+  const ap = easeOut(prog(t, 9.0, 9.6));
+  const done = prog(t, 11.45, 11.9);
+  $('#alert').style.opacity = ap * (1 - done);
+  $('#alert').style.transform = `translateX(${(1 - ap) * 30}px)`;
+  $('#alertBadge').style.opacity = ap * (1 - done);
+  const hovBtn = prog(t, 10.9, 11.05);
+  const press = Math.max(0, 1 - Math.abs(t - 11.3) / 0.12);
+  $('#btn').style.background = `rgb(${243 - 18 * hovBtn},${241 - 30 * hovBtn},${236 - 60 * hovBtn})`;
+  $('#btn').style.transform = `scale(${1 - press * 0.05})`;
+  $('#btn').lastElementChild.style.transform = `translateX(${hovBtn * 4}px)`;
+  $('#btn').lastElementChild.style.display = 'inline-block';
+  $('#ok').style.opacity = done;
+  $('#ok').style.transform = `translateY(${(1 - done) * 10}px)`;
+  $('#autoDot').style.opacity = prog(t, 11.7, 12.0);
+  $('#navAuto').style.color = t > 11.7 ? '#F3F1EC' : '';
+  // missed calls KPI resolves
+  const kp = prog(t, 11.8, 12.3);
+  $('#c3').textContent = kp > 0.5 ? 'Now answered by Voice AI' : '≈ $20,900 in jobs';
+  $('#c3').style.color = kp > 0.5 ? '#4CAF7A' : '#A09E97';
+
+  placeCursor(t, CURSOR, CLICKS);
+}
+window.render = render;
+window.DURATION = DURATION;
+render(0);
+window.READY = true;
+})();
+</script>
+</body></html>

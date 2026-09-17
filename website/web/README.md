@@ -1,52 +1,51 @@
-# Vartha website kit
+# Vartha website kit v2
 
-Everything needed to design and build the Vartha site: a minimal two-page website (Home + live dashboard demo) inspired by zen-browser.app.
+A one-page site for business intelligence and automation, with two demo videos, cursor interaction in every section and fewer dependencies.
 
-## What's here
+## Contents
 
 ```
-vartha-website-kit/
-├── README.md                        you are here
-├── 01-claude-design-prompt.md       paste this into Claude Design
-├── 02-website-brief.md              sitemap, copy for every section, brand, imagery
-├── 03-dashboard-demo-spec.md        how the /demo dashboard works
-├── 04-build-and-integration.md      for Claude Code: setup, components, gotchas
-├── brand/
-│   ├── vartha-logo-dark.png         your wordmark logo
-│   ├── vartha-mark.png              your grid mark
-│   ├── vartha-mark-dark.svg         mark redrawn as SVG, for dark backgrounds
-│   ├── vartha-mark-light.svg        mark for light backgrounds
-│   ├── vartha-app-icon.svg          home-screen / favicon icon
-│   └── tokens.css                   colours, fonts, chart colours (Tailwind v4)
-├── components/ui/
-│   ├── scroll-expansion-hero.tsx    21st.dev hero, adapted for Vartha
-│   ├── generative-tree.tsx          21st.dev tree, fixed
-│   └── generative-tree-utils/
-│       └── generative-tree-source.ts   the file 21st.dev left out
-├── demo/
-│   └── demo-data.json               sample dashboards for 11 industries
-└── references/
-    ├── zen-01 ... zen-05.png        your Zen screenshots
-    └── component-*.png              the two components rendering (placeholder content)
+README.md
+01-claude-code-revision-prompt.md   paste into Claude Code in your existing project
+02-demo-videos.md                   how the videos are made, and how to change them
+03-one-page-brief.md                section-by-section plan, copy, interactions
+04-claude-design-prompt-v2.md       optional visual exploration pass
+reference-site/                     the finished one-page site (Next.js 16, Tailwind 4, TS)
+  app/                              page, layout, globals.css (tokens + hover/line CSS), fonts
+  components/ui/                    scroll-expansion-hero, cursor-follow-hero, split-grid-section,
+                                    grid-backdrop, demo-video, reveal, generative-tree
+  components/sections/              nav, services, steps, faq, closing, footer
+  lib/                              content.ts (all copy), use-in-view.ts
+  public/media/                     2 demo videos (webm + mp4, 1080p + 720p, posters),
+                                    6 cursor-card stills, hero background
+demo-video-source/                  HTML animations + render.mjs, to re-render the videos
+previews/                           screenshots of the reference site
 ```
 
-## Order of work
+## Run the reference site
 
-1. **Claude Design.** Upload `brand/` as the design system (optional). Start a project, attach the files listed at the top of `01-claude-design-prompt.md`, paste the prompt. Iterate with the follow-up prompts.
-2. **Hand off to Claude Code.** Use Claude Design's handoff. Give Claude Code this whole folder and point it at `04-build-and-integration.md`.
-3. **Fill the gaps.** Paintings into `public/art/`, booking link, contact email, domain.
-4. **Deploy.** Netlify or Vercel.
+```bash
+cd reference-site
+npm i
+npm run dev
+```
 
-## Decisions baked in
+Then open http://localhost:3000.
 
-- Pages: Home + `/demo`.
-- Main call to action: book a 20-minute call.
-- Demo: industry switcher across real estate, solar, pool cleaning, HVAC, painting, landscaping, chiropractic, med spa, gym, plumbing and electrical, dental clinic.
-- Brand colours come from your logo files (charcoal `#1A1917`, cream, brass `#E1AD66`), not the older navy palette.
-- Fonts: Newsreader (display) + Archivo (UI), as in the project context.
-- Hero headline: "Know your numbers *before* your bank does." (alternates in the brief).
-- No prices on the site yet.
+## Tested (17 Sep 2026)
 
-## Still open
+- `tsc`, `eslint` and `next build` all pass.
+- Checked in Chromium at 1440px and 390px:
+  - the hero expands with the wheel, keys, touch and "Skip intro"
+  - nav anchors work before the hero has expanded
+  - both videos play only while on screen, and phones get the 720p files
+  - the grid glow and crosshair follow the cursor over empty space
+  - borders draw on hover
+  - the letters and trailing card follow the cursor
+  - phones get the swipe strip
+  - no console errors
 
-Domain · booking link (Cal.com or Calendly) · contact email / WhatsApp number · whether to show pricing · the setup-time claim in the FAQ.
+## Dependencies
+
+- **Runtime:** `next`, `react`, `react-dom`, `lucide-react`. `framer-motion` and `recharts` are gone.
+- **Size:** about 1,300 lines across the page, components and CSS.
