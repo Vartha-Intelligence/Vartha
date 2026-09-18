@@ -58,7 +58,7 @@ export function Services() {
           );
         })}
         <Reveal delay={300} className="line-hover spotlight border-b border-r border-white/10 p-8" onPointerMove={spot}>
-          <a href={BOOKING_URL} className="flex h-full flex-col justify-between">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col justify-between">
             <ArrowUpRight size={28} className="nudge text-brass" />
             <span className="mt-10 font-display text-3xl">Not sure which one you need?</span>
             <span className="mt-2 text-ash">The dashboard will tell us. Book a call.</span>
@@ -108,7 +108,7 @@ export function ServicesRows() {
           );
         })}
         <Reveal delay={280} className="row-edge relative border-b border-white/10">
-          <a href={BOOKING_URL} className="flex items-center justify-between gap-4 py-8 pl-6">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 py-8 pl-6">
             <span className="font-display text-2xl">Not sure which one you need?</span>
             <span className="hidden text-ash md:inline">The dashboard will tell us.</span>
             <span className="btn btn-ghost h-10 shrink-0 text-sm">
