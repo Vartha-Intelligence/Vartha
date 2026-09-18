@@ -173,7 +173,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-2xl md:text-3xl">{contact.title}</h2>
           <Blocks blocks={contact.blocks} />
           <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-8">
-            <a href={BOOKING_URL} className="btn btn-primary">
+            <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
               Book a call <ArrowRight size={18} />
             </a>
             <Link href="/" className="link-draw flex min-h-11 items-center text-sm text-ash">

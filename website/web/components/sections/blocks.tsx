@@ -51,7 +51,7 @@ export function Services() {
           );
         })}
         <Reveal delay={300} className="line-hover border-b border-r border-white/10 p-4 md:p-8">
-          <a href={BOOKING_URL} className="flex h-full flex-col justify-between">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="flex h-full flex-col justify-between">
             <ArrowUpRight size={28} className="nudge text-brass" />
             <span className="mt-4 font-display text-2xl md:mt-10 md:text-3xl">Not sure which one you need?</span>
             <span className="mt-2 text-ash">The dashboard will tell us. Book a call.</span>
@@ -111,7 +111,7 @@ export function Grow() {
         <p className="mt-5 max-w-lg text-ash">
           Vartha comes from vārttā, the old Sanskrit word for economics.
         </p>
-        <a href={BOOKING_URL} className="btn btn-primary pointer-events-auto mt-10">
+        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary pointer-events-auto mt-10">
           Book a 20-minute call <ArrowRight size={18} />
         </a>
       </div>
@@ -131,7 +131,7 @@ export function Footer() {
             </div>
             <p className="mt-6 max-w-md text-ink/70">Business intelligence and automation, done for you.</p>
           </div>
-          <a href={BOOKING_URL} className="btn bg-ink text-parchment hover:bg-black">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-parchment hover:bg-black">
             Book a call <ArrowRight size={18} />
           </a>
         </div>

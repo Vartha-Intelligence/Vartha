@@ -34,7 +34,7 @@ export default function Home() {
               and HubSpot numbers on one live screen, then the automations that fix what it shows.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <a href={BOOKING_URL} className="btn btn-primary">Book a 20-minute call <ArrowRight size={18} /></a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Book a 20-minute call <ArrowRight size={18} /></a>
               <a href="#fix-it" className="btn btn-ghost">Watch the automation demo</a>
             </div>
           </div>
@@ -54,7 +54,7 @@ export default function Home() {
             </p>
             <div className="flex gap-3">
               <a href="#fix-it" className="flex min-h-11 items-center rounded-full border border-cream px-4 text-xs font-semibold uppercase tracking-widest transition-colors hover:bg-cream hover:text-ink">Demos</a>
-              <a href={BOOKING_URL} className="flex min-h-11 items-center rounded-full border border-cream bg-cream px-4 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-transparent hover:text-cream">Book a call</a>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center rounded-full border border-cream bg-cream px-4 text-xs font-semibold uppercase tracking-widest text-ink transition-colors hover:bg-transparent hover:text-cream">Book a call</a>
             </div>
           </div>
         </CursorFollowHero>
@@ -66,7 +66,7 @@ export default function Home() {
           eyebrow="Demo 2 · Automation"
           heading={<>Then it <span className="accent">fixes</span> what it finds.</>}
           sub="A missed call at 9:42 pm gets answered, booked and confirmed on WhatsApp before anyone wakes up. Your dashboard updates itself."
-          actions={<a href={BOOKING_URL} className="btn btn-primary">Set this up for me <ArrowRight size={18} /></a>}
+          actions={<a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Set this up for me <ArrowRight size={18} /></a>}
           side={
             // eslint-disable-next-line @next/next/no-img-element
             <img

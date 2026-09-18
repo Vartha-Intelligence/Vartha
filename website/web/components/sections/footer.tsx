@@ -20,7 +20,7 @@ export function Footer() {
             <p className="font-display text-7xl tracking-tight md:text-9xl">VARTHA</p>
             <p className="mt-4 max-w-md text-ink/70">Business intelligence and automation, done for you.</p>
           </div>
-          <a href={BOOKING_URL} className="btn bg-ink text-parchment hover:bg-black">
+          <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-parchment hover:bg-black">
             Book a call <ArrowRight size={18} />
           </a>
         </div>
