@@ -135,13 +135,13 @@ export function CursorFollowHero({
       id={id}
       className="cf-hero relative flex min-h-[90svh] items-center justify-center overflow-hidden px-6 py-16"
     >
-      <Reveal className="pointer-events-none relative z-0 select-none text-center">
+      <Reveal className="pointer-events-none relative z-0 w-full min-w-0 max-w-5xl select-none text-center">
         {eyebrow && (
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-ash">{eyebrow}</p>
+          <p className="mb-6 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ash sm:text-xs sm:tracking-[0.3em]">{eyebrow}</p>
         )}
         <h2
           aria-label={text}
-          className="flex flex-wrap justify-center font-sans text-[19vw] font-semibold uppercase leading-[0.85] tracking-tighter text-cream md:text-[11vw]"
+          className="flex flex-wrap justify-center font-sans text-[clamp(2.5rem,12.5vw,4rem)] font-semibold uppercase leading-[0.9] tracking-tighter text-cream md:text-[11vw] md:leading-[0.85]"
         >
           {lines.map(({ chars, start }, w) => (
             <span
@@ -167,7 +167,7 @@ export function CursorFollowHero({
           ))}
         </h2>
         {/* touch screens: no cursor, so show the cards as a swipeable strip */}
-        <div className="cf-strip pointer-events-auto -mx-6 mt-8 flex snap-x gap-3 overflow-x-auto px-6 pb-2">
+        <div className="cf-strip pointer-events-auto -mx-6 mt-10 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
           {images.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img

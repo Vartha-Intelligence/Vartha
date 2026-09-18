@@ -35,6 +35,19 @@ a, button { -webkit-tap-highlight-color: rgb(225 173 102 / 0.25); touch-action: 
 
 /* display headings: grotesk, tight, no italics */
 .font-display { font-weight: 500; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
+
+/* the wordmark: one lockup everywhere, nav and footer, so VARTHA always reads the same.
+   Archivo semibold + wide tracking. Bricolage at display size loses its character in
+   all-caps and comes out looking like a default sans, which is why this is its own rule. */
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  /* tracking adds space after the last letter; pull it back so the block aligns left */
+  margin-right: -0.16em;
+}
 /* accent words: brass + an underline that draws in when the block is revealed */
 .accent {
   color: var(--color-brass);
