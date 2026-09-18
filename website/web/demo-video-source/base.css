@@ -2,8 +2,7 @@
 @font-face { font-family: Archivo; font-weight: 500; src: url(node_modules/@fontsource/archivo/files/archivo-latin-500-normal.woff2); }
 @font-face { font-family: Archivo; font-weight: 600; src: url(node_modules/@fontsource/archivo/files/archivo-latin-600-normal.woff2); }
 @font-face { font-family: Archivo; font-weight: 700; src: url(node_modules/@fontsource/archivo/files/archivo-latin-700-normal.woff2); }
-@font-face { font-family: Newsreader; font-weight: 400; src: url(node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2); }
-@font-face { font-family: Newsreader; font-weight: 400; font-style: italic; src: url(node_modules/@fontsource/newsreader/files/newsreader-latin-400-italic.woff2); }
+@font-face { font-family: Bricolage; font-weight: 200 800; src: url(node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2); }
 
 :root {
   --night: #1A1917; --night2: #232220; --night3: #2E2D2A; --line: #3A3935;
@@ -45,7 +44,7 @@ body { font-family: Archivo, sans-serif; color: var(--cream); -webkit-font-smoot
 
 .main { position: absolute; left: 232px; top: 44px; right: 0; bottom: 0; padding: 30px 36px; }
 .hdr { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 26px; }
-.hdr h1 { font-family: Newsreader, serif; font-weight: 400; font-size: 40px; line-height: 1; }
+.hdr h1 { font-family: Bricolage, sans-serif; font-weight: 500; font-size: 40px; line-height: 1; letter-spacing: -0.035em; }
 .hdr p { color: var(--ash); font-size: 14px; margin-top: 8px; }
 .pill { height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ash); background: var(--night2); }
 .pill .d { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
+import { useCoarse } from "@/lib/use-coarse";
 
 /**
  * Page-wide hairline grid that lights up around the cursor, plus two crosshair
@@ -9,6 +10,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
  */
 export function GridBackdrop({ cell = 72, radius = 240 }: { cell?: number; radius?: number }) {
   const ref = useRef<HTMLDivElement>(null);
+  const coarse = useCoarse();
 
   useEffect(() => {
     const el = ref.current;
@@ -38,6 +40,8 @@ export function GridBackdrop({ cell = 72, radius = 240 }: { cell?: number; radiu
       document.documentElement.removeEventListener("pointerleave", hide);
     };
   }, [cell]);
+
+  if (coarse) return null;
 
   return (
     <div

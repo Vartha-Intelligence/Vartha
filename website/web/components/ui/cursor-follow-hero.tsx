@@ -6,6 +6,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
+import { useCoarse } from "@/lib/use-coarse";
 
 type CursorFollowHeroProps = {
   eyebrow?: string;
@@ -33,6 +34,7 @@ export function CursorFollowHero({
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const lettersRef = useRef<HTMLSpanElement[]>([]);
+  const coarse = useCoarse();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -188,18 +190,21 @@ export function CursorFollowHero({
         className="cf-card pointer-events-none fixed left-0 top-0 z-50 overflow-hidden rounded-md shadow-2xl"
         style={{ width: cardWidth, height: cardHeight, opacity: 0 }}
       >
-        {images.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={src}
-            src={src}
-            alt=""
-            data-on={i === 0}
-            width={cardWidth}
-            height={cardHeight}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        ))}
+        {/* touch has no cursor to follow, so this floating card never shows: skip the download entirely */}
+        {!coarse &&
+          images.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt=""
+              data-on={i === 0}
+              width={cardWidth}
+              height={cardHeight}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ))}
       </div>
     </section>
   );

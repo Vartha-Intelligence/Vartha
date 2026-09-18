@@ -19,6 +19,7 @@ import {
 } from "react";
 
 import { generativeTreeSource } from "@/components/ui/generative-tree-utils/generative-tree-source";
+import { useCoarse } from "@/lib/use-coarse";
 
 export type GenerativeTreeProps = {
   speed?: number;
@@ -53,7 +54,7 @@ function safeColor(value: string) {
   return /^[#a-zA-Z0-9(),.%\s-]+$/.test(value) ? value : GENERATIVE_TREE_DEFAULTS.background;
 }
 
-function buildFocusedDocument(size: number, particleAmount: number, background: string) {
+function buildFocusedDocument(size: number, particleAmount: number, background: string, maxDpr: number) {
   const particleCount = Math.max(0, Math.round(50 * clamp(particleAmount, 0, 2)));
   const treePadding = 1 / clamp(size, 0.65, 1.5);
   const bg = safeColor(background);
@@ -98,6 +99,10 @@ html, body, canvas { width: 100%; height: 100%; margin: 0; overflow: hidden; bac
       .replace("let GROWTH_SPEED_BASE = 0.006;", "let GROWTH_SPEED_BASE = 0.07;")
       .replace("const HOLD_DURATION = 400;", "const HOLD_DURATION = 1500;")
       .replace("const PARTICLE_COUNT = 50;", `const PARTICLE_COUNT = ${particleCount};`)
+      .replace(
+        "DPR = Math.min(window.devicePixelRatio || 1, 2);",
+        `DPR = Math.min(window.devicePixelRatio || 1, ${maxDpr});`,
+      )
       .replace(
         "const _pad = parseFloat(new URLSearchParams(location.search).get('p')) || 1;",
         `const _pad = ${treePadding.toFixed(4)};`,
@@ -148,11 +153,17 @@ export default function GenerativeTree({
   const [documentVisible, setDocumentVisible] = useState(
     () => typeof document === "undefined" || !document.hidden,
   );
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const coarse = useCoarse();
+  // Phones: lighter canvas. Fewer particles to draw, and a lower device pixel
+  // ratio ceiling so a high-DPI mid-range Android isn't rasterizing at full res.
+  const effectiveParticleAmount = coarse ? Math.min(particleAmount, 0.4) : particleAmount;
+  const maxDpr = coarse ? 1.5 : 2;
   const safeSpeed = clamp(speed, 0, 3);
-  const paused = !hostVisible || !documentVisible || safeSpeed === 0;
+  const paused = !hostVisible || !documentVisible || safeSpeed === 0 || reduceMotion;
   const source = useMemo(
-    () => buildFocusedDocument(size, particleAmount, background),
-    [particleAmount, size, background],
+    () => buildFocusedDocument(size, effectiveParticleAmount, background, maxDpr),
+    [effectiveParticleAmount, size, background, maxDpr],
   );
 
   const postControls = useCallback(() => {
@@ -179,6 +190,15 @@ export default function GenerativeTree({
     const update = () => setDocumentVisible(!document.hidden);
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+
+  // Pause for reduced motion.
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {

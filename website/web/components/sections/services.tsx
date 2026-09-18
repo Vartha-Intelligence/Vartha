@@ -23,7 +23,7 @@ export function Services() {
         eyebrow="Automation"
         title={
           <>
-            The dashboard finds the leak. <em className="text-brass">We fix it.</em>
+            The dashboard finds the leak. <span className="accent">We fix it.</span>
           </>
         }
         sub="Monthly plans, no long contracts. Each one shows its results on your dashboard."
@@ -82,7 +82,7 @@ export function ServicesRows() {
         eyebrow="Automation"
         title={
           <>
-            The dashboard finds the leak. <em className="text-brass">We fix it.</em>
+            The dashboard finds the leak. <span className="accent">We fix it.</span>
           </>
         }
         sub="Monthly plans, no long contracts. Each one shows its results on your dashboard."

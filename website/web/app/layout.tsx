@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
-import { Archivo, Newsreader } from "next/font/google";
+import localFont from "next/font/local";
+import { CookieSettings } from "@/components/ui/cookie-settings";
 import "./globals.css";
 
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
+// Self-hosted fonts (files from @fontsource). No request to Google at runtime.
+const archivo = localFont({
+  variable: "--font-archivo",
+  display: "swap",
+  src: [
+    { path: "./fonts/archivo-latin-400-normal.woff2", weight: "400" },
+    { path: "./fonts/archivo-latin-500-normal.woff2", weight: "500" },
+    { path: "./fonts/archivo-latin-600-normal.woff2", weight: "600" },
+  ],
+});
+const bricolage = localFont({
+  variable: "--font-bricolage",
+  display: "swap",
+  src: [{ path: "./fonts/bricolage-grotesque-latin.woff2", weight: "200 800", style: "normal" }],
 });
 
 export const metadata: Metadata = {
@@ -15,10 +25,13 @@ export const metadata: Metadata = {
     "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${archivo.variable} ${newsreader.variable}`}>
-      <body className="bg-night font-sans text-cream antialiased">{children}</body>
+    <html lang="en" className={`${archivo.variable} ${bricolage.variable}`}>
+      <body className="font-sans antialiased">
+        {children}
+        <CookieSettings />
+      </body>
     </html>
   );
 }
