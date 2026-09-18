@@ -127,7 +127,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-4 md:gap-6">
               <InteractiveMark />
-              <p className="font-display text-6xl tracking-tight md:text-9xl">VARTHA</p>
+              <p className="wordmark text-[2.5rem] md:text-8xl">VARTHA</p>
             </div>
             <p className="mt-6 max-w-md text-ink/70">Business intelligence and automation, done for you.</p>
           </div>
