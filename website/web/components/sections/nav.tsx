@@ -47,7 +47,7 @@ export function Nav() {
         </nav>
         <div className="flex items-center gap-2">
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary h-10 !px-4 text-sm sm:!px-5">
-            Book<span className="hidden sm:inline">&nbsp;a call</span> <ArrowRight size={16} />
+            <span>Book<span className="hidden sm:inline">&nbsp;a call</span></span> <ArrowRight size={16} />
           </a>
           <button
             className="flex h-11 w-11 items-center justify-center md:hidden"
