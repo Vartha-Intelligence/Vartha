@@ -1,6 +1,6 @@
 // All site copy in one place. Edit words here, not in components.
 
-export const BOOKING_URL = "#book-a-call"; // TODO: Cal.com or Calendly link
+export const BOOKING_URL = "https://calendly.com/vartha/20min";
 
 export const NAV = [
   { href: "#see-it", label: "Demos" },
