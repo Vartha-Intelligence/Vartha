@@ -16,7 +16,7 @@ export function GrowSection() {
         <p className="mt-5 max-w-lg font-display text-lg italic text-ash">
           Vartha comes from vārttā, the old Sanskrit word for economics.
         </p>
-        <a href={BOOKING_URL} className="btn btn-primary pointer-events-auto mt-10">
+        <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary pointer-events-auto mt-10">
           Book a 20-minute call <ArrowRight size={18} />
         </a>
       </div>
