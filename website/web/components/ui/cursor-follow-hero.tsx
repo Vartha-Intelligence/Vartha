@@ -53,6 +53,7 @@ export function CursorFollowHero({
     let lastY = 0;
     let index = 0;
     let overButton = false;
+    let hovering = false;
 
     const measure = () => {
       centers = lettersRef.current.map((l) => {
@@ -97,26 +98,34 @@ export function CursorFollowHero({
       if (!raf) raf = requestAnimationFrame(paint);
     };
     const enter = (e: PointerEvent) => {
+      hovering = true;
       measure();
       lastX = e.clientX;
       lastY = e.clientY;
     };
     const leave = () => {
+      hovering = false;
       card.style.opacity = "0";
       lettersRef.current.forEach((l) => (l.style.transform = ""));
+    };
+    // Re-measure letter positions on scroll, but only while the cursor is actually
+    // over this section — otherwise every scroll on the whole page forces a layout
+    // read here for no visual benefit.
+    const onScroll = () => {
+      if (hovering) measure();
     };
 
     section.addEventListener("pointerenter", enter);
     section.addEventListener("pointermove", move);
     section.addEventListener("pointerleave", leave);
-    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(raf);
       section.removeEventListener("pointerenter", enter);
       section.removeEventListener("pointermove", move);
       section.removeEventListener("pointerleave", leave);
-      window.removeEventListener("scroll", measure);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
     };
   }, [cardWidth, cardHeight, swapEvery, pull]);

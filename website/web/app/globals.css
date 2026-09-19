@@ -25,6 +25,7 @@
 }
 
 section[id] { scroll-margin-top: 4rem; }
+html { -webkit-tap-highlight-color: transparent; }
 body { background: var(--color-night); color: var(--color-cream); }
 ::selection { background: var(--color-brass); color: var(--color-ink); }
 
@@ -32,6 +33,23 @@ body { background: var(--color-night); color: var(--color-cream); }
    touch-manipulation class, applied per-element) no double-tap-to-zoom. */
 a, button { -webkit-tap-highlight-color: rgb(225 173 102 / 0.25); touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; }
+
+/* the generative tree (footer): a non-interactive background, not text or a link,
+   so kill tap/selection chrome that mobile browsers otherwise draw on any tap target. */
+.tree-anim, .tree-anim * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.tree-anim:focus { outline: none; }
+.tree-anim:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 4px; }
+
+/* sticky nav: keep the blur on desktop only. Compositing a blur behind a fixed
+   element on every frame of a scroll is one of the pricier things a phone can do. */
+@media (max-width: 767px) {
+  .backdrop-blur-md { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
 
 /* display headings: grotesk, tight, no italics */
 .font-display { font-weight: 500; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
