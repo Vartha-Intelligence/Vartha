@@ -41,7 +41,7 @@ export default function Home() {
         </ScrollExpandMedia>
 
         {/* 2. Statement with cursor-follow cards, held on screen for a moment */}
-        <Hold extra="50vh">
+        <Hold extra="25vh">
         <CursorFollowHero
           id="see-it"
           eyebrow="Business intelligence + automation"

@@ -52,7 +52,7 @@ export function SplitGridSection({
       {wide && (
         <>
           <span className="rule rule-x" />
-          <div className="relative" style={hold ? { height: "calc(100svh + 70vh)" } : undefined}>
+          <div className="relative" style={hold ? { height: "calc(100svh + 40vh)" } : undefined}>
             <div className={hold ? "sticky top-16" : ""}>
               <div className="media-cell relative aspect-video max-h-[calc(100svh-7.5rem)] w-full overflow-hidden">{wide}</div>
               {wideCaption && (
