@@ -146,14 +146,14 @@ node render.mjs demo1     # only the dashboard video
 
 ```mermaid
 flowchart LR
-  A[demo-video-source HTML] -->|render.mjs: Playwright + ffmpeg| B[public/media]
-  C[lib/content.ts] --> D[app/page.tsx]
+  A["demo-video-source HTML"] -->|"render.mjs: Playwright + ffmpeg"| B["public/media"]
+  C["lib/content.ts"] --> D["app/page.tsx"]
   B --> D
-  E[components/sections and ui] --> D
-  F[lib/legal.ts] --> G[app/privacy/page.tsx]
-  D --> H[next build]
+  E["components/sections and ui"] --> D
+  F["lib/legal.ts"] --> G["app/privacy/page.tsx"]
+  D --> H["next build"]
   G --> H
-  H -->|@netlify/plugin-nextjs| I[Netlify]
+  H -->|"@netlify/plugin-nextjs"| I["Netlify"]
 ```
 
 ## Deployment
