@@ -12,7 +12,15 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 
 // How fast the hero opens. Lower = more scrolling needed (v1 was 0.0009 / 0.005 / 0.008 / 0.2).
-const SPEED = { wheel: 0.0005, touch: 0.0015, touchBack: 0.003, key: 0.12 };
+const SPEED = { wheel: 0.0018, touch: 0.009, touchBack: 0.012, key: 0.25 };
+// Once a scroll/swipe stops mid-way, finish the motion for the user instead of
+// leaving the hero half-open: below this progress it eases back closed, at or
+// above it eases open the rest of the way.
+const AUTO_FINISH_THRESHOLD = 0.3;
+const AUTO_FINISH_DEBOUNCE_MS = 120;
+const AUTO_FINISH_DURATION_MS = 350;
+// A flick faster than this (px/ms of finger travel) opens the hero immediately on touchend.
+const FLICK_VELOCITY = 0.5;
 
 export interface ScrollExpandMediaProps {
   media?: ReactNode;
@@ -48,8 +56,21 @@ export default function ScrollExpandMedia({
   const progressRef = useRef(0);
   const expandedRef = useRef(false);
   const touchY = useRef(0);
+  const touchLastT = useRef(0);
+  const touchVelocity = useRef(0); // px/ms of finger travel, +ve = opening direction
+  const finishTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const easeRaf = useRef<number | null>(null);
 
   useEffect(() => {
+    const cancelEase = () => {
+      if (easeRaf.current != null) cancelAnimationFrame(easeRaf.current);
+      easeRaf.current = null;
+    };
+    const cancelFinish = () => {
+      if (finishTimer.current != null) clearTimeout(finishTimer.current);
+      finishTimer.current = null;
+      cancelEase();
+    };
     const set = (next: number) => {
       const p = Math.min(Math.max(next, 0), 1);
       progressRef.current = p;
@@ -62,10 +83,33 @@ export default function ScrollExpandMedia({
     };
     const collapse = (to = 0.98) => {
       // stay just below 1, otherwise set() would re-open the hero straight away
+      cancelFinish();
       if (expandedRef.current) window.dispatchEvent(new Event("scrollexpand:collapsed"));
       expandedRef.current = false;
       setExpanded(false);
       set(Math.min(to, 0.98));
+    };
+    // Ease progress the rest of the way once the user stops mid-gesture, so one
+    // real flick opens (or abandons) the hero instead of leaving it half-open.
+    const easeTo = (target: number) => {
+      cancelEase();
+      const start = progressRef.current;
+      const startTime = performance.now();
+      const step = (now: number) => {
+        const t = Math.min((now - startTime) / AUTO_FINISH_DURATION_MS, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        set(start + (target - start) * eased);
+        easeRaf.current = t < 1 ? requestAnimationFrame(step) : null;
+      };
+      easeRaf.current = requestAnimationFrame(step);
+    };
+    const armFinish = () => {
+      if (finishTimer.current != null) clearTimeout(finishTimer.current);
+      finishTimer.current = setTimeout(() => {
+        finishTimer.current = null;
+        if (expandedRef.current || progressRef.current <= 0) return;
+        easeTo(progressRef.current >= AUTO_FINISH_THRESHOLD ? 1 : 0);
+      }, AUTO_FINISH_DEBOUNCE_MS);
     };
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) set(1);
@@ -80,11 +124,17 @@ export default function ScrollExpandMedia({
         return;
       }
       e.preventDefault();
-      set(progressRef.current + e.deltaY * SPEED.wheel);
+      cancelEase();
+      const delta = Math.max(-120, Math.min(120, e.deltaY));
+      set(progressRef.current + delta * SPEED.wheel);
+      armFinish();
     };
     const touchStart = (e: TouchEvent) => {
       if (!e.touches.length) return;
+      cancelFinish();
       touchY.current = e.touches[0].clientY;
+      touchLastT.current = e.timeStamp;
+      touchVelocity.current = 0;
     };
     const touchMove = (e: TouchEvent) => {
       if (!touchY.current || !e.touches.length) return;
@@ -98,11 +148,19 @@ export default function ScrollExpandMedia({
         return;
       }
       e.preventDefault();
+      const dt = e.timeStamp - touchLastT.current;
+      if (dt > 0) touchVelocity.current = dy / dt;
       set(progressRef.current + dy * (dy < 0 ? SPEED.touchBack : SPEED.touch));
       touchY.current = y;
+      touchLastT.current = e.timeStamp;
     };
     const touchEnd = () => {
       touchY.current = 0;
+      if (!expandedRef.current && progressRef.current > 0) {
+        if (touchVelocity.current > FLICK_VELOCITY) set(1);
+        else armFinish();
+      }
+      touchVelocity.current = 0;
     };
     const key = (e: KeyboardEvent) => {
       if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement)?.tagName ?? "")) return;
@@ -110,6 +168,7 @@ export default function ScrollExpandMedia({
       const back = ["ArrowUp", "PageUp"].includes(e.key);
       if (!expandedRef.current && (fwd || back)) {
         e.preventDefault();
+        cancelFinish();
         set(progressRef.current + (fwd ? SPEED.key : -SPEED.key));
       } else if (expandedRef.current && back && atTop()) {
         e.preventDefault();
@@ -142,7 +201,10 @@ export default function ScrollExpandMedia({
       [window, "resetSection", reset],
     ];
     pairs.forEach(([t, n, f, o]) => t.addEventListener(n, f, o));
-    return () => pairs.forEach(([t, n, f]) => t.removeEventListener(n, f));
+    return () => {
+      pairs.forEach(([t, n, f]) => t.removeEventListener(n, f));
+      cancelFinish();
+    };
   }, []);
 
   // 16:9 on phones (a portrait frame cropped a wide demo to a vertical slice).
