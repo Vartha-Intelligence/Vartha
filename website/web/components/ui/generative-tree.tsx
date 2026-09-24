@@ -59,7 +59,10 @@ function buildFocusedDocument(size: number, particleAmount: number, background: 
   const treePadding = 1 / clamp(size, 0.65, 1.5);
   const bg = safeColor(background);
   const focusStyles = `<style data-generative-tree-focus>
-html, body, canvas { width: 100%; height: 100%; margin: 0; overflow: hidden; background: ${bg}; }
+html, body, canvas {
+  width: 100%; height: 100%; margin: 0; overflow: hidden; background: ${bg};
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
+}
 .label { display: none !important; }
 </style>`;
   const controls = `<script data-generative-tree-controls>

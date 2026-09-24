@@ -13,7 +13,7 @@ export function Hold({ children, extra = "60vh" }: { children: ReactNode; extra?
   const coarse = useCoarse();
   if (coarse) return <>{children}</>;
   return (
-    <div data-hold className="relative" style={{ height: `calc(100svh + ${extra})` }}>
+    <div className="relative" style={{ height: `calc(100svh + ${extra})` }}>
       <div className="sticky top-0 flex h-svh w-full items-center">
         <div className="w-full">{children}</div>
       </div>

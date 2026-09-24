@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { useInView } from "@/lib/use-in-view";
-import { useCoarse } from "@/lib/use-coarse";
 
 /**
  * Muted looping product demo. Pass the file stem, e.g. "/media/vartha-demo-dashboard".
@@ -15,7 +14,6 @@ import { useCoarse } from "@/lib/use-coarse";
 export function DemoVideo({ stem, label, className = "" }: { stem: string; label: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref, { threshold: 0.25 });
-  const coarse = useCoarse();
   const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
@@ -41,7 +39,7 @@ export function DemoVideo({ stem, label, className = "" }: { stem: string; label
         muted
         loop
         playsInline
-        preload={coarse ? "none" : "metadata"}
+        preload="metadata"
         aria-label={label}
         className="block h-full w-full object-cover"
       >

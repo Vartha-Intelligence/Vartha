@@ -101,7 +101,7 @@ export function Faq() {
 export function Grow() {
   return (
     <section className="relative h-[90svh] min-h-[560px] overflow-hidden">
-      <div className="absolute inset-0">
+      <div className="tree-anim absolute inset-0 select-none">
         <GenerativeTree size={1.1} particleAmount={0.8} opacity={0.55} />
       </div>
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_42%_at_50%_50%,rgba(26,25,23,0.92),transparent)]" />
