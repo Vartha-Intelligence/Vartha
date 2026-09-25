@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import ScrollExpandMedia from "@/components/ui/scroll-expansion-hero";
 import { CursorFollowHero } from "@/components/ui/cursor-follow-hero";
@@ -9,6 +10,12 @@ import { Hold } from "@/components/ui/hold";
 import { Nav } from "@/components/sections/nav";
 import { Faq, Footer, Grow, Services, Steps } from "@/components/sections/blocks";
 import { BOOKING_URL, MEDIA } from "@/lib/content";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function Home() {
   return (
