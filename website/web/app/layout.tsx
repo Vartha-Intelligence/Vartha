@@ -20,9 +20,16 @@ const bricolage = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://vartha.tech"),
   title: "Vartha | Business intelligence and automation, done for you",
   description:
     "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    url: "/",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
