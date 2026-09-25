@@ -1,0 +1,48 @@
+name: Deploy to Netlify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: netlify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: website/web
+        run: npm ci
+
+      - name: Install Netlify CLI
+        run: npm install -g netlify-cli
+
+      - name: Deploy preview
+        if: github.event_name == 'pull_request'
+        run: |
+          netlify deploy --build --alias "pr-${{ github.event.number }}" --message "PR #${{ github.event.number }}"
+          URL="https://pr-${{ github.event.number }}--charming-narwhal-ca27ff.netlify.app"
+          gh pr comment ${{ github.event.number }} --edit-last --body "Preview: $URL" \
+            || gh pr comment ${{ github.event.number }} --body "Preview: $URL"
+
+      - name: Deploy production
+        if: github.event_name != 'pull_request'
+        run: netlify deploy --build --prod --message "main @ ${GITHUB_SHA::7}"
