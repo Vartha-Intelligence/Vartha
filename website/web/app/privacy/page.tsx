@@ -10,6 +10,9 @@ import { EFFECTIVE_DATE, PAGE_SUMMARY, SECTIONS, SHORT_VERSION, type LegalBlock,
 export const metadata: Metadata = {
   title: "Privacy | Vartha",
   description: PAGE_SUMMARY,
+  alternates: {
+    canonical: "/privacy",
+  },
   robots: { index: true, follow: true },
 };
 
