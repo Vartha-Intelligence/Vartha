@@ -7,7 +7,7 @@ Words, data and assets. Edit copy here, not in components.
 - `seo.ts`: `SITE` (name, URL, logo, OG image) and `PAGES` (path, title, description, indexable) for every route
 - `media.ts` and `media/`: every image and video, imported so Next serves them with hashed, long-cached URLs
 - `fonts.ts` and `fonts/`: self-hosted Archivo and Bricolage Grotesque
-- `video-types.d.ts`: lets TypeScript import `.mp4` and `.webm` as URLs
+- `media-types.d.ts`: lets TypeScript import images and `.mp4`/`.webm` files
 
 To add an image or video: put it in `media/`, import it in `media.ts`, and add it to `MEDIA`. A unit test fails if a file in `media/` is never imported.
 
