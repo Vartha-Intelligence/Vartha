@@ -2,14 +2,16 @@
 
 Words, data and assets. Edit copy here, not in components.
 
-- `copy.ts`: booking URL, nav and footer links, media paths, services, steps, FAQ
-- `legal.ts`: privacy policy text, `[[ PLACEHOLDER ]]` list, `warnLegalPlaceholders()`
-- `seo.ts`: titles, descriptions, Open Graph and Twitter tags per route
+- `copy.ts`: all page copy (hero, sections, nav, footer, privacy and 404 labels), booking URL, links, services, steps, FAQ
+- `legal.ts`: privacy policy text, the `[[ PLACEHOLDER ]]` list, `warnLegalPlaceholders()`
+- `seo.ts`: `SITE` (name, URL, logo, OG image) and `PAGES` (path, title, description, indexable) for every route
+- `media.ts` and `media/`: every image and video, imported so Next serves them with hashed, long-cached URLs
 - `fonts.ts` and `fonts/`: self-hosted Archivo and Bricolage Grotesque
+- `video-types.d.ts`: lets TypeScript import `.mp4` and `.webm` as URLs
 
-Images and videos live in `website/public/media/`. Next.js only serves static files from `public/`, so they cannot move here. `MEDIA` in `copy.ts` is the one place that names them.
+To add an image or video: put it in `media/`, import it in `media.ts`, and add it to `MEDIA`. A unit test fails if a file in `media/` is never imported.
 
-**Exports** (`index.ts`): every constant above, `fontVariables`, `homeMetadata`, `privacyMetadata`, `siteMetadata`.
+**Exports** (`index.ts`): every constant above, `MEDIA`, `fontVariables`, `PAGES`, `SITE`, `NOT_FOUND`, and the `Page`, `VideoSources` and legal types.
 
 **Imports from**: nothing in the project.
 
