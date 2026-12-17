@@ -37,6 +37,8 @@ npm run test:all   # everything above in order
 npm run lhci       # Lighthouse CI against the build
 ```
 
+Locally, `lhci` needs a Chrome. Use Playwright's: `CHROME_PATH=$(node -e 'console.log(require("playwright").chromium.executablePath())') npm run lhci`.
+
 A change is done when lint, typecheck, unit, build and e2e all pass.
 
 ## Folder layout
