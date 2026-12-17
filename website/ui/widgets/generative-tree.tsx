@@ -19,7 +19,7 @@ import {
 } from "react";
 
 import { generativeTreeSource } from "./generative-tree-source";
-import { useCoarse } from "@core";
+import { useCoarse, useInView } from "@core";
 
 type GenerativeTreeProps = {
   speed?: number;
@@ -151,7 +151,11 @@ function GenerativeTree({
   className = "",
   style,
 }: GenerativeTreeProps) {
+  const hostRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  // The tree sits at the bottom of the page. Its iframe runs a canvas loop on the
+  // main thread, so it is only created once the section is close to the screen.
+  const near = useInView(hostRef, { once: true, rootMargin: "400px" });
   const [hostVisible, setHostVisible] = useState(true);
   const [documentVisible, setDocumentVisible] = useState(
     () => typeof document === "undefined" || !document.hidden,
@@ -185,7 +189,7 @@ function GenerativeTree({
     );
     observer.observe(iframe);
     return () => observer.disconnect();
-  }, []);
+  }, [near]);
 
   // Pause when the tab is hidden.
   useEffect(() => {
@@ -210,6 +214,7 @@ function GenerativeTree({
 
   return (
     <div
+      ref={hostRef}
       className={`threeui-background generative-tree${className ? ` ${className}` : ""}`}
       style={{
         position: "relative",
@@ -221,6 +226,7 @@ function GenerativeTree({
         ...style,
       }}
     >
+      {near && (
       <iframe
         ref={iframeRef}
         title="Generative Tree background"
@@ -241,6 +247,7 @@ function GenerativeTree({
           filter: `hue-rotate(${clamp(hue, -180, 180)}deg) saturate(${clamp(saturation, 0, 2)}) brightness(${clamp(brightness, 0.35, 1.8)})`,
         }}
       />
+      )}
     </div>
   );
 }
