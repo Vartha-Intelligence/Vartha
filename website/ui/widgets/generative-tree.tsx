@@ -6,8 +6,9 @@
 //   2. Multi-line double-quoted strings were a syntax error; now use "\n".
 //   3. The wrapper had no size or position, so the absolute iframe escaped it.
 //      It now defaults to position: relative, width/height 100%.
-//   4. New `background` prop (defaults to Vartha Night) instead of a hardcoded #0a0a0a.
-//   5. Ships with its missing dependency: ./generative-tree-utils/generative-tree-source.ts
+//   4. Background is Vartha Night instead of a hardcoded #0a0a0a.
+//   5. Ships with its missing dependency: ./generative-tree-source.ts
+//   6. Only size, particle amount and opacity are props; the iframe mounts near the viewport.
 
 import {
   useCallback,
@@ -15,52 +16,30 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 
 import { generativeTreeSource } from "./generative-tree-source";
 import { useCoarse, useInView } from "@core";
 
 type GenerativeTreeProps = {
-  speed?: number;
   size?: number;
   particleAmount?: number;
   opacity?: number;
-  hue?: number;
-  saturation?: number;
-  brightness?: number;
-  background?: string;
-  className?: string;
-  style?: CSSProperties;
 };
 
-const GENERATIVE_TREE_DEFAULTS = {
-  speed: 1,
-  size: 1,
-  particleAmount: 1,
-  opacity: 1,
-  hue: 0,
-  saturation: 1,
-  brightness: 1,
-  background: "#1A1917",
-} as const;
+const BACKGROUND = "#1A1917"; // --color-night (the iframe cannot read CSS variables)
+const SPEED = 1;
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
 }
 
-function safeColor(value: string) {
-  // Only allow simple colour tokens into the generated <style> block.
-  return /^[#a-zA-Z0-9(),.%\s-]+$/.test(value) ? value : GENERATIVE_TREE_DEFAULTS.background;
-}
-
-function buildFocusedDocument(size: number, particleAmount: number, background: string, maxDpr: number) {
+function buildFocusedDocument(size: number, particleAmount: number, maxDpr: number) {
   const particleCount = Math.max(0, Math.round(50 * clamp(particleAmount, 0, 2)));
   const treePadding = 1 / clamp(size, 0.65, 1.5);
-  const bg = safeColor(background);
   const focusStyles = `<style data-generative-tree-focus>
 html, body, canvas {
-  width: 100%; height: 100%; margin: 0; overflow: hidden; background: ${bg};
+  width: 100%; height: 100%; margin: 0; overflow: hidden; background: ${BACKGROUND};
   -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none;
 }
 .label { display: none !important; }
@@ -139,18 +118,7 @@ html, body, canvas {
   );
 }
 
-function GenerativeTree({
-  speed = GENERATIVE_TREE_DEFAULTS.speed,
-  size = GENERATIVE_TREE_DEFAULTS.size,
-  particleAmount = GENERATIVE_TREE_DEFAULTS.particleAmount,
-  opacity = GENERATIVE_TREE_DEFAULTS.opacity,
-  hue = GENERATIVE_TREE_DEFAULTS.hue,
-  saturation = GENERATIVE_TREE_DEFAULTS.saturation,
-  brightness = GENERATIVE_TREE_DEFAULTS.brightness,
-  background = GENERATIVE_TREE_DEFAULTS.background,
-  className = "",
-  style,
-}: GenerativeTreeProps) {
+function GenerativeTree({ size = 1, particleAmount = 1, opacity = 1 }: GenerativeTreeProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   // The tree sits at the bottom of the page. Its iframe runs a canvas loop on the
@@ -166,19 +134,18 @@ function GenerativeTree({
   // ratio ceiling so a high-DPI mid-range Android isn't rasterizing at full res.
   const effectiveParticleAmount = coarse ? Math.min(particleAmount, 0.4) : particleAmount;
   const maxDpr = coarse ? 1.5 : 2;
-  const safeSpeed = clamp(speed, 0, 3);
-  const paused = !hostVisible || !documentVisible || safeSpeed === 0 || reduceMotion;
+  const paused = !hostVisible || !documentVisible || reduceMotion;
   const source = useMemo(
-    () => buildFocusedDocument(size, effectiveParticleAmount, background, maxDpr),
-    [effectiveParticleAmount, size, background, maxDpr],
+    () => buildFocusedDocument(size, effectiveParticleAmount, maxDpr),
+    [effectiveParticleAmount, size, maxDpr],
   );
 
   const postControls = useCallback(() => {
     iframeRef.current?.contentWindow?.postMessage(
-      { type: "generative-tree-controls", controls: { speed: safeSpeed, paused } },
+      { type: "generative-tree-controls", controls: { speed: SPEED, paused } },
       "*",
     );
-  }, [paused, safeSpeed]);
+  }, [paused]);
 
   // Pause when scrolled out of view.
   useEffect(() => {
@@ -215,15 +182,14 @@ function GenerativeTree({
   return (
     <div
       ref={hostRef}
-      className={`threeui-background generative-tree${className ? ` ${className}` : ""}`}
+      className="threeui-background generative-tree"
       style={{
         position: "relative",
         width: "100%",
         height: "100%",
         overflow: "hidden",
-        background,
+        background: BACKGROUND,
         pointerEvents: "auto",
-        ...style,
       }}
     >
       {near && (
@@ -242,9 +208,8 @@ function GenerativeTree({
           width: "100%",
           height: "100%",
           border: 0,
-          background,
+          background: BACKGROUND,
           opacity: clamp(opacity, 0.05, 1),
-          filter: `hue-rotate(${clamp(hue, -180, 180)}deg) saturate(${clamp(saturation, 0, 2)}) brightness(${clamp(brightness, 0.35, 1.8)})`,
         }}
       />
       )}

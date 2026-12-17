@@ -1,10 +1,10 @@
 "use client";
 
 // ScrollExpandMedia (21st.dev), lean Vartha version.
-// v2 changes: no framer-motion (CSS transitions instead), video or custom `media` only
+// v2 changes: no framer-motion (CSS transitions instead), custom `media` only
 // (image and YouTube branches removed), stronger dim at the start so the title reads.
 // Kept from v1: media slot, titleLead/titleTail, keyboard support, reduced motion,
-// skip button, "scrollexpand:expand" and "resetSection" window events.
+// skip button and the "scrollexpand:expand" window event.
 // v3: slower open, and fires "scrollexpand:expanded" / "scrollexpand:collapsed" for SmoothScroll.
 // v4: progress lives in refs and is written straight to the DOM instead of React state
 // (a wheel/touchmove tick used to re-render this whole subtree). The wheel/touchmove
@@ -28,10 +28,8 @@ const AUTO_FINISH_DURATION_MS = 350;
 // A flick faster than this (px/ms of finger travel) opens the hero immediately on touchend.
 const FLICK_VELOCITY = 0.5;
 
-export interface ScrollExpandMediaProps {
-  media?: ReactNode;
-  mediaSrc?: string;
-  posterSrc?: string;
+interface ScrollExpandMediaProps {
+  media: ReactNode;
   bgImageSrc: string;
   titleLead: ReactNode;
   titleTail: ReactNode;
@@ -44,8 +42,6 @@ export interface ScrollExpandMediaProps {
 
 function ScrollExpandMedia({
   media,
-  mediaSrc,
-  posterSrc,
   bgImageSrc,
   titleLead,
   titleTail,
@@ -247,9 +243,6 @@ function ScrollExpandMedia({
       }
     };
     const expand = () => set(1);
-    const reset = () => {
-      if (!reduce) collapse(0);
-    };
     const resize = () => {
       mobileRef.current = window.innerWidth < 768;
       vwRef.current = window.innerWidth;
@@ -268,7 +261,6 @@ function ScrollExpandMedia({
       [window, "keydown", key as EventListener],
       [window, "resize", resize],
       [window, SCROLL_EVENTS.expand, expand],
-      [window, "resetSection", reset],
     ];
     always.forEach(([t, n, f, o]) => t.addEventListener(n, f, o));
     return () => {
@@ -295,17 +287,7 @@ function ScrollExpandMedia({
               style={{ width: 300, height: 400, maxWidth: "95vw", maxHeight: "85vh", boxShadow: "0 0 50px rgba(0,0,0,.35)" }}
             >
               <div className="relative h-full w-full overflow-hidden rounded-2xl">
-                {media ?? (
-                  <video
-                    src={mediaSrc}
-                    poster={posterSrc}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="h-full w-full object-cover"
-                  />
-                )}
+                {media}
                 {/* dim at the start so the title reads over the media, gone when expanded */}
                 <div ref={dimOverlayRef} className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 0.6 }} />
               </div>
