@@ -2,12 +2,12 @@
 export { RootLayout } from "./pages/root-layout";
 export { HomePage } from "./pages/home";
 export { PrivacyPage } from "./pages/privacy";
+export { NotFoundPage } from "./pages/not-found";
 
 export { Nav } from "./sections/nav";
 export { Services } from "./sections/services";
 export { Steps } from "./sections/steps";
 export { Faq } from "./sections/faq";
-export { Grow } from "./sections/grow";
 export { Footer } from "./sections/footer";
 
 export { DemoVideo } from "./widgets/demo-video";

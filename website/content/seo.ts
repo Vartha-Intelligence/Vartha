@@ -1,55 +1,48 @@
-import type { Metadata } from "next";
-import { PAGE_SUMMARY } from "./legal";
+import { LEGAL_PLACEHOLDERS, PAGE_SUMMARY } from "./legal";
+import { MEDIA } from "./media";
 
-// Titles, descriptions and social tags for every route.
+// SEO data: the site, each page, and the facts used for structured data (JSON-LD).
 
-export const siteMetadata: Metadata = {
-  metadataBase: new URL("https://vartha.tech"),
-  title: "Vartha | Business intelligence and automation, done for you",
+export const SITE = {
+  name: "Vartha",
+  url: "https://vartha.tech",
   description:
-    "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
-  openGraph: {
-    type: "website",
-    siteName: "Vartha",
+    "Done-for-you business intelligence and automation for owner-run businesses: live dashboards, then the automations that fix what they show.",
+  logo: MEDIA.icon,
+  ogImage: { url: MEDIA.og, width: 1200, height: 630, alt: "A Vartha revenue dashboard with live numbers" },
+};
+
+export type Page = {
+  path: string;
+  title: string;
+  description: string;
+  /** false keeps the page out of search results and the sitemap. */
+  indexable: boolean;
+  /** Breadcrumb label. */
+  name: string;
+};
+
+export const PAGES = {
+  home: {
+    path: "/",
+    name: "Home",
     title: "Vartha | Business intelligence and automation, done for you",
     description:
       "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
-    images: [
-      {
-        url: "/media/vartha-demo-dashboard-poster.webp",
-        width: 1920,
-        height: 1080,
-        alt: "Vartha dashboard",
-      },
-    ],
+    indexable: true,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Vartha | Business intelligence and automation, done for you",
-    description:
-      "Live dashboards for owner-run businesses, then the automations that fix what they show: missed calls, slow replies, old leads, reviews.",
-    images: [
-      {
-        url: "/media/vartha-demo-dashboard-poster.webp",
-        width: 1920,
-        height: 1080,
-        alt: "Vartha dashboard",
-      },
-    ],
+  privacy: {
+    path: "/privacy",
+    name: "Privacy",
+    title: "Privacy policy | Vartha",
+    description: PAGE_SUMMARY,
+    // Unfinished legal text should not show up in search. Indexed once the placeholders are filled.
+    indexable: LEGAL_PLACEHOLDERS.length === 0,
   },
+} satisfies Record<string, Page>;
+
+export const NOT_FOUND = {
+  title: "Page not found | Vartha",
+  description: "This page does not exist. Go back to the Vartha home page.",
 };
 
-export const homeMetadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-};
-
-export const privacyMetadata: Metadata = {
-  title: "Privacy | Vartha",
-  description: PAGE_SUMMARY,
-  alternates: {
-    canonical: "/privacy",
-  },
-  robots: { index: true, follow: true },
-};

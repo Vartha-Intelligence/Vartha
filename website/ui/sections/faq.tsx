@@ -1,11 +1,11 @@
 import { Plus } from "lucide-react";
-import { FAQ } from "@content";
+import { FAQ, FAQ_INTRO } from "@content";
 import { Heading } from "./heading";
 
 export function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-3xl px-6 py-16 md:py-28">
-      <Heading eyebrow="Questions" title="Short answers." />
+      <Heading eyebrow={FAQ_INTRO.eyebrow} title={FAQ_INTRO.title} />
       <div className="border-t border-white/10">
         {FAQ.map((f) => (
           <details key={f.q} className="line-hover group border-b border-white/10 px-2">

@@ -13,22 +13,18 @@ type CursorFollowHeroProps = {
   text: string;
   images: string[];
   children?: ReactNode; // row under the big text (copy + buttons)
-  cardWidth?: number;
-  cardHeight?: number;
-  swapEvery?: number; // px of cursor travel between image swaps
-  pull?: boolean; // true: letters lean toward the cursor (reference behaviour); false: push away
   id?: string;
 };
+
+const CARD_W = 180;
+const CARD_H = 240;
+const SWAP_EVERY = 70; // px of cursor travel between image swaps
 
 export function CursorFollowHero({
   eyebrow,
   text,
   images,
   children,
-  cardWidth = 180,
-  cardHeight = 240,
-  swapEvery = 70,
-  pull = true,
   id,
 }: CursorFollowHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
@@ -41,7 +37,6 @@ export function CursorFollowHero({
     const card = cardRef.current;
     if (!section || !card) return;
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const dir = pull ? 1 : -1;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const imgs = Array.from(card.querySelectorAll("img"));
@@ -64,7 +59,7 @@ export function CursorFollowHero({
 
     const paint = () => {
       raf = 0;
-      card.style.transform = `translate3d(${x - cardWidth / 2}px, ${y - cardHeight / 2}px, 0)`;
+      card.style.transform = `translate3d(${x - CARD_W / 2}px, ${y - CARD_H / 2}px, 0)`;
       card.style.opacity = overButton ? "0" : "1";
       if (!calm) {
         lettersRef.current.forEach((l, i) => {
@@ -76,13 +71,13 @@ export function CursorFollowHero({
           if (d < 160) {
             const push = (160 - d) / 9;
             const a = Math.atan2(dy, dx);
-            l.style.transform = `translate(${dir * Math.cos(a) * push}px, ${dir * Math.sin(a) * push}px)`;
+            l.style.transform = `translate(${Math.cos(a) * push}px, ${Math.sin(a) * push}px)`;
           } else if (l.style.transform) {
             l.style.transform = "";
           }
         });
       }
-      if (Math.hypot(x - lastX, y - lastY) > swapEvery && imgs.length) {
+      if (Math.hypot(x - lastX, y - lastY) > SWAP_EVERY && imgs.length) {
         imgs[index].dataset.on = "false";
         index = (index + 1) % imgs.length;
         imgs[index].dataset.on = "true";
@@ -128,7 +123,7 @@ export function CursorFollowHero({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", measure);
     };
-  }, [cardWidth, cardHeight, swapEvery, pull]);
+  }, []);
 
   // Split into phrases ("See it." / "Fix it.") that never break inside, and give
   // every letter a stable global index for the ref array.
@@ -176,15 +171,15 @@ export function CursorFollowHero({
           ))}
         </h2>
         {/* touch screens: no cursor, so show the cards as a swipeable strip */}
-        <div className="cf-strip pointer-events-auto -mx-6 mt-10 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
+        <div tabIndex={0} role="region" aria-label="Dashboard and automation examples" className="cf-strip pointer-events-auto -mx-6 mt-10 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
           {images.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               key={src}
               src={src}
               alt=""
-              width={cardWidth}
-              height={cardHeight}
+              width={CARD_W}
+              height={CARD_H}
               loading="lazy"
               className="w-40 shrink-0 snap-center rounded-lg border border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
             />
@@ -197,7 +192,7 @@ export function CursorFollowHero({
         ref={cardRef}
         aria-hidden
         className="cf-card pointer-events-none fixed left-0 top-0 z-50 overflow-hidden rounded-md shadow-2xl"
-        style={{ width: cardWidth, height: cardHeight, opacity: 0 }}
+        style={{ width: CARD_W, height: CARD_H, opacity: 0 }}
       >
         {/* touch has no cursor to follow, so this floating card never shows: skip the download entirely */}
         {!coarse &&
@@ -208,8 +203,8 @@ export function CursorFollowHero({
               src={src}
               alt=""
               data-on={i === 0}
-              width={cardWidth}
-              height={cardHeight}
+              width={CARD_W}
+              height={CARD_H}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover"
             />

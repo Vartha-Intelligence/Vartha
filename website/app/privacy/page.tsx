@@ -1,4 +1,5 @@
-import { privacyMetadata } from "@content";
+import { PAGES } from "@content";
+import { pageMetadata } from "@core";
 
-export const metadata = privacyMetadata;
+export const metadata = pageMetadata(PAGES.privacy);
 export { PrivacyPage as default } from "@ui";

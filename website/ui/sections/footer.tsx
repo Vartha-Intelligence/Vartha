@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { BOOKING_URL, FOOTER_LINKS } from "@content";
+import { BOOKING_URL, FOOTER, FOOTER_LINKS } from "@content";
 import { InteractiveMark } from "../brand/interactive-mark";
 
 export function Footer() {
@@ -10,12 +10,12 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-4 md:gap-6">
               <InteractiveMark />
-              <p className="wordmark text-[2.5rem] md:text-8xl">VARTHA</p>
+              <p className="wordmark text-[2.5rem] md:text-8xl">{FOOTER.wordmark}</p>
             </div>
-            <p className="mt-6 max-w-md text-ink/70">Business intelligence and automation, done for you.</p>
+            <p className="mt-6 max-w-md text-ink/80">{FOOTER.tagline}</p>
           </div>
           <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn bg-ink text-parchment hover:bg-black">
-            Book a call <ArrowRight size={18} />
+            {FOOTER.cta} <ArrowRight size={18} />
           </a>
         </div>
         <div className="mt-16 flex flex-wrap gap-x-10 gap-y-1 border-t border-ink/15 pt-4 text-sm text-ink/70">
@@ -25,7 +25,7 @@ export function Footer() {
             </a>
           ))}
         </div>
-        <p className="mt-6 text-sm text-ink/50">© 2026 Vartha</p>
+        <p className="mt-6 text-sm text-ink/75">{FOOTER.copyright}</p>
       </div>
     </footer>
   );

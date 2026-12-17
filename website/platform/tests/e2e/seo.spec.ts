@@ -32,18 +32,41 @@ for (const path of ROUTES) {
   });
 }
 
-// Not built yet. Phase 5 adds these and removes the fixme.
-test.fixme("robots.txt and sitemap.xml list every route", async ({ request }) => {
-  expect((await request.get("/robots.txt")).status()).toBe(200);
+test("robots.txt points at a sitemap that lists the indexable routes", async ({ request, page }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Allow: /");
+  expect(robots).toMatch(/Sitemap: https:\/\/vartha\.tech\/sitemap\.xml/);
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of ROUTES) expect(sitemap).toContain(path === "/" ? "<loc>" : path);
+  for (const path of ROUTES) {
+    await page.goto(path);
+    const robotsMeta = (await page.locator('meta[name="robots"]').getAttribute("content")) ?? "";
+    const listed = sitemap.includes(`<loc>https://vartha.tech${path}</loc>`);
+    expect(listed, `${path} is in the sitemap only if it is indexable`).toBe(!robotsMeta.includes("noindex"));
+  }
 });
 
-test.fixme("pages carry valid JSON-LD", async ({ page }) => {
+test("every page carries JSON-LD that parses", async ({ page }) => {
   for (const path of ROUTES) {
     await page.goto(path);
     const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
-    expect(blocks.length).toBeGreaterThan(0);
-    for (const b of blocks) expect(JSON.parse(b)["@context"]).toBe("https://schema.org");
+    expect(blocks.length, path).toBeGreaterThan(0);
+    for (const b of blocks) {
+      const ld = JSON.parse(b);
+      expect(ld["@context"]).toBe("https://schema.org");
+      expect(ld["@graph"].length).toBeGreaterThan(0);
+    }
   }
+});
+
+test("one canonical, self-referencing, on every page", async ({ page }) => {
+  for (const path of ROUTES) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+  }
+});
+
+test("trailing slashes redirect to the clean URL", async ({ request }) => {
+  const res = await request.get("/privacy/", { maxRedirects: 0 });
+  expect([301, 308]).toContain(res.status());
+  expect(res.headers()["location"]).toMatch(/\/privacy$/);
 });

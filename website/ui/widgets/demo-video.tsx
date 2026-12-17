@@ -2,16 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
+import type { VideoSources } from "@content";
 import { useInView } from "@core";
 
 /**
- * Muted looping product demo. Pass the file stem, e.g. "/media/vartha-demo-dashboard".
- * Expects <stem>.webm/.mp4, <stem>-720p.webm/.mp4 and <stem>-poster.webp.
+ * Muted looping product demo. Phones get the 720p files.
  * Plays only while on screen; reduced motion keeps the poster. If autoplay is
  * blocked (iOS Low Power Mode), a play button sits over the poster instead of
  * a dead frame.
  */
-export function DemoVideo({ stem, label, className = "" }: { stem: string; label: string; className?: string }) {
+export function DemoVideo({ src, label, className = "" }: { src: VideoSources; label: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const inView = useInView(ref, { threshold: 0.25 });
   const [needsTap, setNeedsTap] = useState(false);
@@ -35,7 +35,7 @@ export function DemoVideo({ stem, label, className = "" }: { stem: string; label
     <div className={`relative h-full w-full ${className}`}>
       <video
         ref={ref}
-        poster={`${stem}-poster.webp`}
+        poster={src.poster}
         muted
         loop
         playsInline
@@ -43,10 +43,10 @@ export function DemoVideo({ stem, label, className = "" }: { stem: string; label
         aria-label={label}
         className="block h-full w-full object-cover"
       >
-        <source src={`${stem}-720p.webm`} type="video/webm" media={small} />
-        <source src={`${stem}-720p.mp4`} type="video/mp4" media={small} />
-        <source src={`${stem}.webm`} type="video/webm" />
-        <source src={`${stem}.mp4`} type="video/mp4" />
+        <source src={src.webmSmall} type="video/webm" media={small} />
+        <source src={src.mp4Small} type="video/mp4" media={small} />
+        <source src={src.webm} type="video/webm" />
+        <source src={src.mp4} type="video/mp4" />
       </video>
       {needsTap && (
         <button

@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { BOOKING_URL, EFFECTIVE_DATE, PAGE_SUMMARY, SECTIONS, SHORT_VERSION, warnLegalPlaceholders, type LegalBlock, type LegalSection } from "@content";
+import { pageJsonLd } from "@core";
+import { BOOKING_URL, EFFECTIVE_DATE, PAGES, PRIVACY_PAGE, PAGE_SUMMARY, SECTIONS, SHORT_VERSION, warnLegalPlaceholders, type LegalBlock, type LegalSection } from "@content";
 import { Mark } from "../brand/mark";
+import { JsonLd } from "../seo/json-ld";
 
 
 const PLACEHOLDER_RE = /(\[\[[^\]]+\]\])/g;
@@ -48,8 +50,8 @@ function Blocks({ blocks }: { blocks: LegalBlock[] }) {
         // squashing the table or forcing a horizontal scroll to read it.
         const stack = b.columns.length > 3;
         return (
-          <div key={i} className="overflow-x-auto">
-            {b.caption && <p className="mb-2 text-xs uppercase tracking-[0.2em] text-ash/70">{b.caption}</p>}
+          <div key={i} className="overflow-x-auto" tabIndex={0} role="region" aria-label={b.caption ?? "Table"}>
+            {b.caption && <p className="mb-2 text-xs uppercase tracking-[0.2em] text-ash">{b.caption}</p>}
             <table className={`legal-table${stack ? " legal-table--stack" : ""}`}>
               <thead>
                 <tr>
@@ -93,6 +95,7 @@ export function PrivacyPage() {
 
   return (
     <>
+      <JsonLd data={pageJsonLd(PAGES.privacy)} />
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-night/60 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="group flex min-h-11 items-center gap-3" aria-label="Vartha home">
@@ -107,14 +110,14 @@ export function PrivacyPage() {
 
       <main id="top" className="mx-auto max-w-6xl px-6 pb-16 pt-32 md:pb-24">
         <div className="max-w-[70ch]">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-ash">Legal</p>
-          <h1 className="mt-4 font-display text-5xl leading-tight md:text-7xl">Privacy</h1>
+          <p className="text-xs font-medium uppercase tracking-[0.3em] text-ash">{PRIVACY_PAGE.eyebrow}</p>
+          <h1 className="mt-4 font-display text-5xl leading-tight md:text-7xl">{PRIVACY_PAGE.title}</h1>
           <p className="mt-5 text-lg text-ash">{PAGE_SUMMARY}</p>
-          <p className="mt-2 text-sm text-ash/70">Last updated {renderText(EFFECTIVE_DATE)}</p>
+          <p className="mt-2 text-sm text-ash">{PRIVACY_PAGE.lastUpdated} {renderText(EFFECTIVE_DATE)}</p>
         </div>
 
         <div className="mt-12 line-hover max-w-[70ch] rounded-xl border border-white/10 p-8">
-          <h2 className="font-display text-xl">Short version</h2>
+          <h2 className="font-display text-xl">{PRIVACY_PAGE.shortVersion}</h2>
           <ul className="mt-5 space-y-3">
             {SHORT_VERSION.map((item) => (
               <li key={item} className="flex gap-3 text-ash">
@@ -128,8 +131,8 @@ export function PrivacyPage() {
         </div>
 
         <details className="line-hover mt-10 rounded-lg border border-white/10 p-4 lg:hidden">
-          <summary className="cursor-pointer text-sm font-medium">Contents</summary>
-          <nav className="mt-2 text-sm">
+          <summary className="cursor-pointer text-sm font-medium">{PRIVACY_PAGE.contents}</summary>
+          <nav aria-label="Contents (mobile)" className="mt-2 text-sm">
             {toc.map((t) => (
               <a key={t.id} href={`#${t.id}`} className="flex min-h-11 items-center text-ash hover:text-cream">
                 {t.title}
@@ -140,8 +143,8 @@ export function PrivacyPage() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[200px_1fr] lg:gap-16">
           <aside className="hidden lg:block">
-            <nav className="sticky top-28 space-y-2 text-sm">
-              <p className="mb-2 text-xs uppercase tracking-[0.3em] text-ash/70">Contents</p>
+            <nav aria-label="Contents" className="sticky top-28 space-y-2 text-sm">
+              <p className="mb-2 text-xs uppercase tracking-[0.3em] text-ash">{PRIVACY_PAGE.contents}</p>
               {toc.map((t) => (
                 <a key={t.id} href={`#${t.id}`} className="link-draw block text-ash hover:text-cream">
                   {t.title}
@@ -168,7 +171,7 @@ export function PrivacyPage() {
           <Blocks blocks={contact.blocks} />
           <div className="flex flex-wrap items-center gap-6 border-t border-white/10 pt-8">
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Book a call <ArrowRight size={18} />
+              {PRIVACY_PAGE.bookCta} <ArrowRight size={18} />
             </a>
             <Link href="/" className="link-draw flex min-h-11 items-center text-sm text-ash">
               Back to home

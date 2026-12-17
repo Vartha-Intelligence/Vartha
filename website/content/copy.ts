@@ -14,15 +14,6 @@ export const FOOTER_LINKS = [
   { href: "/privacy", label: "Privacy" },
 ];
 
-export const MEDIA = {
-  heroBg: "/media/hero-bg.webp",
-  dashboard: "/media/vartha-demo-dashboard",
-  automation: "/media/vartha-demo-automation",
-  cards: [1, 2, 3, 4, 5, 6].map(
-    (n) => `/media/card-${n}-${["revenue", "leads", "alert", "automation", "reply", "home-screen"][n - 1]}.webp`,
-  ),
-};
-
 export const SERVICES = [
   {
     icon: "phone",
@@ -97,3 +88,86 @@ export const FAQ = [
     a: "Usually about a week from our first call.",
   },
 ];
+
+// Page copy. A heading with a highlighted word is split into lead, accent and tail.
+
+export const HERO = {
+  titleLead: "Know your numbers",
+  titleAccent: "before",
+  titleTail: " your bank does.",
+  kicker: "Live from your tools",
+  scrollHint: "Scroll to open the dashboard",
+  skip: "Skip intro",
+  videoLabel: "Demo: a live business dashboard",
+  intro:
+    "Done-for-you business intelligence and automation for owner-run businesses. Your Stripe, QuickBooks and HubSpot numbers on one live screen, then the automations that fix what it shows.",
+  primaryCta: "Book a 20-minute call",
+  secondaryCta: "Watch the automation demo",
+};
+
+export const SEE_IT = {
+  eyebrow: "Business intelligence + automation",
+  text: "See it. Fix it.",
+  note: "Dashboards that show where money slips. Automations that stop it.",
+  demosCta: "Watch the demos",
+  bookCta: "Book a call",
+};
+
+export const FIX_IT = {
+  eyebrow: "Demo 2 · Automation",
+  headingLead: "Then it ",
+  headingAccent: "fixes",
+  headingTail: " what it finds.",
+  sub: "A missed call at 9:42 pm gets answered, booked and confirmed on WhatsApp before anyone wakes up. Your dashboard updates itself.",
+  cta: "Set this up for me",
+  imageAlt: "Automation steps: missed call, Voice AI answers, job booked, confirmed",
+  videoLabel: "Demo: an after-hours call handled automatically",
+  captionLeft: "After-hours calls · live run",
+  captionRight: "0:14 loop",
+};
+
+export const SERVICES_INTRO = {
+  eyebrow: "Automation",
+  titleLead: "The dashboard finds the leak. ",
+  titleAccent: "We fix it.",
+  sub: "Monthly plans, no long contracts. Each one shows its results on your dashboard.",
+  whenLabel: "When",
+  moreTitle: "Not sure which one you need?",
+  moreBody: "The dashboard will tell us. Book a call.",
+};
+
+export const STEPS_INTRO = { eyebrow: "How it works", title: "Set up once. Check it with your coffee." };
+
+export const FAQ_INTRO = { eyebrow: "Questions", title: "Short answers." };
+
+export const GROW = {
+  eyebrow: "Every lead, every branch, followed up",
+  title: "Grow what you can see.",
+  body: "Vartha comes from vārttā, the old Sanskrit word for economics.",
+  cta: "Book a 20-minute call",
+};
+
+export const NAV_CTA = { short: "Book", long: "a call", menuLabel: "Menu", homeLabel: "Vartha home" };
+
+export const FOOTER = {
+  wordmark: "VARTHA",
+  tagline: "Business intelligence and automation, done for you.",
+  cta: "Book a call",
+  copyright: "© 2026 Vartha",
+};
+
+export const PRIVACY_PAGE = {
+  eyebrow: "Legal",
+  title: "Privacy",
+  lastUpdated: "Last updated",
+  shortVersion: "Short version",
+  contents: "Contents",
+  bookCta: "Book a call",
+};
+
+export const NOT_FOUND_PAGE = {
+  eyebrow: "404",
+  title: "Page not found",
+  body: "This page does not exist or has moved.",
+  cta: "Go to the Vartha home page",
+};

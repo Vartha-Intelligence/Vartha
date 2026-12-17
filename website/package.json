@@ -6,8 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "lint": "eslint -c platform/eslint.config.mjs",
+    "typecheck": "tsc -p platform/tsconfig.json --noEmit",
     "test": "vitest run --config platform/vitest.config.mts",
     "test:e2e": "playwright test --config platform/playwright.config.ts",
     "lhci": "lhci autorun --config=platform/lighthouserc.json",
@@ -43,5 +43,10 @@
   },
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "postcss": {
+    "plugins": {
+      "@tailwindcss/postcss": {}
+    }
+  }
 }

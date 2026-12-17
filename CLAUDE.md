@@ -18,7 +18,7 @@ One-page marketing site for Vartha, a done-for-you revenue dashboard and automat
 - Branches:
   - `main` is production. Never commit to it or push to it.
   - `founder` is for day-to-day work.
-  - Revamp work happens on `revamp` and goes to `founder` through a PR.
+  - Revamp work happens on `revamp` (or a branch off it) and goes to `founder` through a PR.
 - Strict CSP and security headers are set in `website/platform/security-headers.ts`. Add any new external origin there, or it gets blocked.
 
 Next 16 differs from older versions. Check `website/node_modules/next/dist/docs/` before using an unfamiliar API.
@@ -47,17 +47,20 @@ A change is done when lint, typecheck, unit, build and e2e all pass.
 .github/workflows/   ci.yml, netlify-deploy.yml
 netlify.toml         Netlify build config
 website/
-  app/               route files only: `export const metadata` + a page re-exported from @ui
-  ui/                pages/, sections/, widgets/, brand/, styles/globals.css
-  core/              hooks (useInView, useCoarse), scroll events (goToSection)
-  content/           copy.ts, legal.ts, seo.ts, fonts.ts + fonts/
-  platform/          security-headers.ts, eslint/vitest/playwright/lighthouse configs, tests/
-  public/media/      images and videos (must stay in public/)
+  ui/                pages/ (incl. not-found), sections/, widgets/, brand/, seo/json-ld.tsx, styles/globals.css
+  core/              hooks (useInView, useCoarse), scroll events (goToSection), seo.ts (metadata, robots, sitemap, JSON-LD)
+  content/           copy.ts (all copy), legal.ts, seo.ts (SITE, PAGES), media.ts + media/, fonts.ts + fonts/
+  platform/          next.config.ts, tsconfig.json, security-headers.ts, eslint/vitest/playwright/lighthouse configs, .nvmrc, tests/
+  app/               route files Next requires here: metadata + a page re-exported from @ui
+  package.json       npm requires it here; also holds the PostCSS config
+  next.config.ts     one line that loads platform/next.config.ts (Next only reads it here)
 ```
+
+Nothing else goes at the `website/` root. There is no `public/`: add media to `content/media/`, import it in `content/media.ts`. Editors: open `website/platform/tsconfig.json` as the TS project if path aliases show as errors.
 
 Section rules (lint enforces them, see `platform/eslint.config.mjs`):
 - Other sections import a section only through its `index.ts` entry: `@ui`, `@core`, `@content`, `@platform`. Inside a section, use relative paths.
-- Imports go one way: app -> ui -> core -> content. ui may also import content directly. platform may import anything.
+- Imports go one way: app -> ui -> core -> content (app may also use core). ui may also import content directly. platform may import anything.
 - When you add something another section needs, export it from that section's `index.ts`. Keep the section README in step.
 - Only CSS counts as a side effect (`sideEffects` in package.json). Don't run code at import time.
 

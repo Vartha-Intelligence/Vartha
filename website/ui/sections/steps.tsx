@@ -1,11 +1,11 @@
-import { STEPS } from "@content";
+import { STEPS, STEPS_INTRO } from "@content";
 import { Reveal } from "../widgets/reveal";
 import { Heading } from "./heading";
 
 export function Steps() {
   return (
     <section id="how" className="mx-auto max-w-6xl px-6 py-16 md:py-28">
-      <Heading eyebrow="How it works" title="Set up once. Check it with your coffee." />
+      <Heading eyebrow={STEPS_INTRO.eyebrow} title={STEPS_INTRO.title} />
       <div className="grid grid-cols-2 border-l border-t border-white/10 md:grid-cols-4">
         {STEPS.map((s, i) => (
           <Reveal key={s.n} delay={i * 80} className="line-hover group border-b border-r border-white/10 p-4 md:p-7">

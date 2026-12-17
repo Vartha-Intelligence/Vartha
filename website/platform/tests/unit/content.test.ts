@@ -1,9 +1,9 @@
-import { existsSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { BOOKING_URL, FAQ, LEGAL_PLACEHOLDERS, MEDIA, NAV, PAGE_SUMMARY, SECTIONS, SERVICES, SHORT_VERSION, STEPS } from "@content";
 
-const publicFile = (p: string) => existsSync(join(__dirname, "../../../public", p));
+const contentDir = join(__dirname, "../../../content");
 
 describe("site copy", () => {
   it("booking link is https", () => {
@@ -15,13 +15,12 @@ describe("site copy", () => {
     for (const l of NAV) expect(l.href).toMatch(/^#[a-z-]+$/);
   });
 
-  it("every media file the site points at exists in public/", () => {
-    expect(publicFile(MEDIA.heroBg)).toBe(true);
+  it("every file in content/media is imported, and every URL is set", () => {
+    const imports = readFileSync(join(contentDir, "media.ts"), "utf8");
+    for (const file of readdirSync(join(contentDir, "media"))) expect(imports, file).toContain(`./media/${file}`);
     expect(MEDIA.cards).toHaveLength(6);
-    for (const c of MEDIA.cards) expect(publicFile(c), c).toBe(true);
-    for (const stem of [MEDIA.dashboard, MEDIA.automation])
-      for (const ext of [".webm", ".mp4", "-720p.webm", "-720p.mp4", "-poster.webp"])
-        expect(publicFile(stem + ext), stem + ext).toBe(true);
+    const urls = [MEDIA.heroBg, MEDIA.og, MEDIA.icon, ...MEDIA.cards, ...Object.values(MEDIA.dashboard), ...Object.values(MEDIA.automation)];
+    for (const url of urls) expect(url).toMatch(/^\//);
   });
 
   it("services, steps and FAQ have content", () => {

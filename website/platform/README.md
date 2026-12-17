@@ -2,16 +2,23 @@
 
 Build settings, tooling and tests.
 
-- `security-headers.ts`: CSP and security headers, applied by `next.config.ts`
+- `next.config.ts`: Next settings (inline CSS, tsconfig path, video asset rule, headers)
+- `security-headers.ts`: CSP and security headers
+- `tsconfig.json`: TypeScript settings and the `@ui`, `@core`, `@content`, `@platform` aliases
 - `eslint.config.mjs`: lint rules, including the section boundary rule
 - `vitest.config.mts`, `tests/unit/`: unit and component tests (Vitest, React Testing Library)
 - `playwright.config.ts`, `tests/e2e/`: e2e, SEO and axe accessibility tests against the production build
-- `lighthouserc.json`: Lighthouse CI budgets
+- `lighthouserc.json`: Lighthouse CI budgets (LCP < 2.5s, CLS < 0.1, TBT < 200ms, performance >= 90)
+- `.nvmrc`: Node version for CI and deploys
 
-These files must stay at the website root because the tools only look for them there: `package.json`, `next.config.ts`, `tsconfig.json`, `postcss.config.mjs`, `eslint.config.mjs` (one line that loads the one here), `.nvmrc`, `app/` and `public/`. The CI and deploy config must stay at the repo root: `.github/workflows/` and `netlify.toml`.
+**Files outside the four sections, and why**
+- `website/package.json` and `package-lock.json`: npm only reads them from the project root. The PostCSS config lives inside `package.json`.
+- `website/next.config.ts`: Next only reads its config from the project root. It is one line that loads `platform/next.config.ts`.
+- `website/app/`: Next only finds routes in `app/`. Each file is a few lines: metadata from `@core`/`@content` and a page from `@ui`.
+- `.github/workflows/` and `netlify.toml`: GitHub and Netlify read them from the repo root.
 
 **Exports** (`index.ts`): `securityHeaders`.
 
 **Imports from**: any section, through its entry.
 
-**Used by**: `next.config.ts`.
+**Used by**: `next.config.ts`, CI.
