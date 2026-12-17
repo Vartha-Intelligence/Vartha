@@ -10,7 +10,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Production deploys wait for the full test suite. PR previews deploy right away
+  # (ci.yml tests PRs separately), so reviewers get a link even while tests run.
+  ci:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
   deploy:
+    needs: ci
+    if: ${{ !cancelled() && (needs.ci.result == 'success' || (github.event_name == 'pull_request' && needs.ci.result == 'skipped')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -20,16 +30,16 @@ jobs:
       NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: website/platform/.nvmrc
           cache: npm
-          cache-dependency-path: website/web/package-lock.json
+          cache-dependency-path: website/package-lock.json
 
       - name: Install dependencies
-        working-directory: website/web
+        working-directory: website
         run: npm ci
 
       - name: Install Netlify CLI

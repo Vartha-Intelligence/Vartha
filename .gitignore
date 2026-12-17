@@ -1,3 +1,19 @@
-
 .claude/
 .netlify/
+.DS_Store
+.env*
+*.pem
+npm-debug.log*
+
+# website build output and dependencies
+website/node_modules/
+website/.next/
+website/out/
+website/next-env.d.ts
+*.tsbuildinfo
+
+# test output
+website/test-results/
+website/playwright-report/
+website/.lighthouseci/
+website/coverage/
