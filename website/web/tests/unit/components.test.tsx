@@ -4,7 +4,6 @@ import Home from "@/app/page";
 import Privacy from "@/app/privacy/page";
 import { Faq, Footer, Services, Steps } from "@/components/sections/blocks";
 import { Nav } from "@/components/sections/nav";
-import { CookieSettings } from "@/components/ui/cookie-settings";
 import { DemoVideo } from "@/components/ui/demo-video";
 import { Hold } from "@/components/ui/hold";
 import { Reveal } from "@/components/ui/reveal";
@@ -123,10 +122,5 @@ describe("small pieces", () => {
     media.matches = (q) => q.includes("hover: none");
     const phone = render(<Hold>x</Hold>);
     expect(phone.container.querySelector(".sticky")).toBeNull();
-  });
-
-  it("CookieSettings renders nothing", () => {
-    const { container } = render(<CookieSettings />);
-    expect(container.innerHTML).toBe("");
   });
 });

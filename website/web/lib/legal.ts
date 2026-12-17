@@ -225,7 +225,7 @@ export const SECTIONS: LegalSection[] = [
       },
       {
         type: "p",
-        text: "The CookieSettings component in the code is already in place for this. It renders nothing today, because there's nothing to configure.",
+        text: "No such settings exist today, because there's nothing to configure.",
       },
     ],
   },

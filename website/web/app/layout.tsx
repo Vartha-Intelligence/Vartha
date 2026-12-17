@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { CookieSettings } from "@/components/ui/cookie-settings";
 import "./globals.css";
 
 // Self-hosted fonts (files from @fontsource). No request to Google at runtime.
@@ -60,7 +59,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${archivo.variable} ${bricolage.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        <CookieSettings />
       </body>
     </html>
   );
