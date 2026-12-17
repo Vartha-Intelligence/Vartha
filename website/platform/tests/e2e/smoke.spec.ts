@@ -17,9 +17,15 @@ for (const path of ROUTES) {
 test("unknown path returns the 404 page", async ({ page }) => {
   const res = await page.goto("/this-page-does-not-exist");
   expect(res?.status()).toBe(404);
-  await expect(page.getByText(/could not be found|not found/i).first()).toBeVisible();
+  await expect(page.locator("h1")).toHaveText("Page not found");
+  await page.getByRole("link", { name: /home page/i }).click();
+  await expect(page).toHaveURL(/\/$/);
 });
 
-test("icon is served", async ({ request }) => {
-  expect((await request.get("/icon.svg")).status()).toBe(200);
+test("icon and social image are served", async ({ page, request }) => {
+  await page.goto("/");
+  for (const sel of ['link[rel="icon"]', 'meta[property="og:image"]']) {
+    const url = await page.locator(sel).first().getAttribute(sel.startsWith("link") ? "href" : "content");
+    expect((await request.get(new URL(url!, page.url()).pathname)).status(), sel).toBe(200);
+  }
 });

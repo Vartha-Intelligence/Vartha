@@ -8,7 +8,6 @@ export {
   FOOTER_LINKS,
   GROW,
   HERO,
-  MEDIA,
   NAV,
   NAV_CTA,
   NOT_FOUND_PAGE,
@@ -31,3 +30,4 @@ export {
 } from "./legal";
 export { NOT_FOUND, PAGES, SITE, type Page } from "./seo";
 export { fontVariables } from "./fonts";
+export { MEDIA, type VideoSources } from "./media";

@@ -28,7 +28,7 @@ export function HomePage() {
         {/* 1. Demo 1 (business intelligence) expands out of the hero */}
         <ScrollExpandMedia
           bgImageSrc={MEDIA.heroBg}
-          media={<DemoVideo stem={MEDIA.dashboard} label={HERO.videoLabel} />}
+          media={<DemoVideo src={MEDIA.dashboard} label={HERO.videoLabel} />}
           titleLead={HERO.titleLead}
           titleTail={<><span className="accent accent-on">{HERO.titleAccent}</span>{HERO.titleTail}</>}
           date={HERO.kicker}
@@ -81,7 +81,7 @@ export function HomePage() {
               className="h-full w-full object-cover object-top"
             />
           }
-          wide={<DemoVideo stem={MEDIA.automation} label={FIX_IT.videoLabel} />}
+          wide={<DemoVideo src={MEDIA.automation} label={FIX_IT.videoLabel} />}
           holdWide
           wideCaption={<><span>{FIX_IT.captionLeft}</span><span>{FIX_IT.captionRight}</span></>}
         />

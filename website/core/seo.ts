@@ -10,6 +10,7 @@ export function siteMetadata(): Metadata {
   return {
     metadataBase: new URL(SITE.url),
     applicationName: SITE.name,
+    icons: [{ url: SITE.logo, type: "image/svg+xml" }],
     openGraph: { type: "website", siteName: SITE.name, locale: "en_US", images: [SITE.ogImage] },
     twitter: { card: "summary_large_image", images: [SITE.ogImage] },
   };

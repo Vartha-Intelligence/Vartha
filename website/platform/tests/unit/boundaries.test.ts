@@ -3,7 +3,7 @@ import { ESLint } from "eslint";
 import { describe, expect, it } from "vitest";
 
 // Proves the section boundary rule in platform/eslint.config.mjs is active.
-const eslint = new ESLint();
+const eslint = new ESLint({ overrideConfigFile: "platform/eslint.config.mjs" });
 const errors = async (filePath: string, code: string) => {
   const [result] = await eslint.lintText(code, { filePath });
   return result.messages.filter((m) => m.ruleId === "no-restricted-imports").length;

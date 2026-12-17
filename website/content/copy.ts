@@ -14,15 +14,6 @@ export const FOOTER_LINKS = [
   { href: "/privacy", label: "Privacy" },
 ];
 
-export const MEDIA = {
-  heroBg: "/media/hero-bg.webp",
-  dashboard: "/media/vartha-demo-dashboard",
-  automation: "/media/vartha-demo-automation",
-  cards: [1, 2, 3, 4, 5, 6].map(
-    (n) => `/media/card-${n}-${["revenue", "leads", "alert", "automation", "reply", "home-screen"][n - 1]}.webp`,
-  ),
-};
-
 export const SERVICES = [
   {
     icon: "phone",

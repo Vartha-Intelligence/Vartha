@@ -1,4 +1,5 @@
 import { LEGAL_PLACEHOLDERS, PAGE_SUMMARY } from "./legal";
+import { MEDIA } from "./media";
 
 // SEO data: the site, each page, and the facts used for structured data (JSON-LD).
 
@@ -7,8 +8,8 @@ export const SITE = {
   url: "https://vartha.tech",
   description:
     "Done-for-you business intelligence and automation for owner-run businesses: live dashboards, then the automations that fix what they show.",
-  logo: "/icon.svg",
-  ogImage: { url: "/media/og.jpg", width: 1200, height: 630, alt: "A Vartha revenue dashboard with live numbers" },
+  logo: MEDIA.icon,
+  ogImage: { url: MEDIA.og, width: 1200, height: 630, alt: "A Vartha revenue dashboard with live numbers" },
 };
 
 export type Page = {
