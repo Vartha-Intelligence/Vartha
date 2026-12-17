@@ -1,5 +1,5 @@
 {
-  "name": "vartha-scaffold",
+  "name": "vartha-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -8,9 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "lhci": "lhci autorun",
+    "test": "vitest run --config platform/vitest.config.mts",
+    "test:e2e": "playwright test --config platform/playwright.config.ts",
+    "lhci": "lhci autorun --config=platform/lighthouserc.json",
     "test:all": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e"
   },
   "dependencies": {
@@ -40,5 +40,8 @@
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }
