@@ -2,6 +2,7 @@
 export { RootLayout } from "./pages/root-layout";
 export { HomePage } from "./pages/home";
 export { PrivacyPage } from "./pages/privacy";
+export { NotFoundPage } from "./pages/not-found";
 
 export { Nav } from "./sections/nav";
 export { Services } from "./sections/services";

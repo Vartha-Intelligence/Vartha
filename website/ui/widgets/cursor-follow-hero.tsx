@@ -171,7 +171,7 @@ export function CursorFollowHero({
           ))}
         </h2>
         {/* touch screens: no cursor, so show the cards as a swipeable strip */}
-        <div className="cf-strip pointer-events-auto -mx-6 mt-10 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
+        <div tabIndex={0} role="region" aria-label="Dashboard and automation examples" className="cf-strip pointer-events-auto -mx-6 mt-10 flex snap-x scroll-px-6 gap-3 overflow-x-auto px-6 pb-2">
           {images.map((src) => (
             // eslint-disable-next-line @next/next/no-img-element
             <img
