@@ -45,11 +45,6 @@ a, button { -webkit-tap-highlight-color: rgb(225 173 102 / 0.25); touch-action: 
 .tree-anim:focus { outline: none; }
 .tree-anim:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 4px; }
 
-/* sticky nav: keep the blur on desktop only. Compositing a blur behind a fixed
-   element on every frame of a scroll is one of the pricier things a phone can do. */
-@media (max-width: 767px) {
-  .backdrop-blur-md { backdrop-filter: none; -webkit-backdrop-filter: none; }
-}
 
 /* display headings: grotesk, tight, no italics */
 .font-display { font-weight: 500; letter-spacing: -0.035em; font-variation-settings: "opsz" 96; }
@@ -151,7 +146,8 @@ main > * { position: relative; z-index: 1; }
 .btn-ghost:hover { background: #3a3834; }
 
 /* ---------- reveal on scroll ---------- */
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+/* starts as soon as a sliver is on screen and is quick, so nothing is still faint mid-screen */
+[data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
 [data-reveal][data-inview="true"] { opacity: 1; transform: none; }
 
 /* ---------- split grid rules draw in ---------- */
