@@ -31,7 +31,7 @@ export function SplitGridSection({
   holdWide = false,
 }: SplitGridSectionProps) {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, threshold: 0.1 });
+  const inView = useInView(ref, { once: true, threshold: 0.01 });
   const coarse = useCoarse();
   const hold = holdWide && !coarse;
 
@@ -46,7 +46,7 @@ export function SplitGridSection({
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         </div>
         <span className="rule rule-y hidden md:block" />
-        <div className="media-cell relative h-[260px] overflow-hidden md:h-full md:w-[37.3%]">{side}</div>
+        <div className="media-cell relative aspect-square overflow-hidden md:aspect-auto md:h-full md:w-[37.3%]">{side}</div>
       </div>
       {wide && (
         <>
