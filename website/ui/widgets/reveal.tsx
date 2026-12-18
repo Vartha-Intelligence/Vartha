@@ -11,7 +11,7 @@ export function Reveal({
   ...rest
 }: ComponentPropsWithoutRef<"div"> & { delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, threshold: 0.15 });
+  const inView = useInView(ref, { once: true, threshold: 0.01 });
   return (
     <div
       ref={ref}
