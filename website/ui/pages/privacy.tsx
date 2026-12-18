@@ -96,7 +96,7 @@ export function PrivacyPage() {
   return (
     <>
       <JsonLd data={pageJsonLd(PAGES.privacy)} />
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-night/60 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-night md:bg-night/60 md:backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="group flex min-h-11 items-center gap-3" aria-label="Vartha home">
             <Mark className="h-6 w-6 transition-transform duration-500 group-hover:rotate-90" />
