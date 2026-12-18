@@ -13,7 +13,7 @@ export function Services() {
         title={<>{SERVICES_INTRO.titleLead}<span className="accent">{SERVICES_INTRO.titleAccent}</span></>}
         sub={SERVICES_INTRO.sub}
       />
-      <div className="grid grid-cols-2 border-l border-t border-white/10 lg:grid-cols-3">
+      <div className="grid grid-cols-1 border-l sm:grid-cols-2 border-t border-white/10 lg:grid-cols-3">
         {SERVICES.map((s, i) => {
           const Icon = ICONS[s.icon];
           return (
