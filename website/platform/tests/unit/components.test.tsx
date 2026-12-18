@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { BOOKING_URL, FAQ, NAV, SECTIONS, SERVICES, STEPS } from "@content";
+import { BOOKING_URL, FAQ, NAV, SECTIONS, SEE_IT, SERVICES, STEPS } from "@content";
 import { DemoVideo, Faq, Footer, Hold, HomePage as Home, Nav, NotFoundPage, PrivacyPage as Privacy, Reveal, Services, Steps } from "@ui";
 import { media } from "./setup";
 
@@ -36,6 +36,16 @@ describe("pages", () => {
     const { container } = render(<Privacy />);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     for (const s of SECTIONS) expect(container.querySelector(`#${s.id}`), s.id).not.toBeNull();
+  });
+});
+
+describe("See it. Fix it. heading", () => {
+  it("reads as plain words, not one letter per span", () => {
+    render(<Home />);
+    const heading = screen.getByRole("heading", { level: 2, name: SEE_IT.text });
+    expect(heading.querySelector(".sr-only")?.textContent).toBe(SEE_IT.text);
+    expect(heading.textContent).toBe(SEE_IT.text);
+    for (const letter of heading.querySelectorAll(".cf-letter")) expect(letter.textContent).toBe("");
   });
 });
 
