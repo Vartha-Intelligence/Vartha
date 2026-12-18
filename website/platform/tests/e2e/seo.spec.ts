@@ -70,3 +70,10 @@ test("trailing slashes redirect to the clean URL", async ({ request }) => {
   expect([301, 308]).toContain(res.status());
   expect(res.headers()["location"]).toMatch(/\/privacy$/);
 });
+
+test("headings read as words to crawlers", async ({ page }) => {
+  await page.goto("/");
+  // innerText is the rendered text a crawler extracts. It ignores aria-* but keeps visually hidden text.
+  const text = await page.locator("#see-it h2").innerText();
+  expect(text.replace(/\s+/g, " ").trim().toLowerCase()).toBe("see it. fix it.");
+});

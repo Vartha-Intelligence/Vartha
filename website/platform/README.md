@@ -8,7 +8,7 @@ Build settings, tooling and tests.
 - `eslint.config.mjs`: lint rules, including the section boundary rule
 - `vitest.config.mts`, `tests/unit/`: unit and component tests (Vitest, React Testing Library)
 - `playwright.config.ts`, `tests/e2e/`: e2e, SEO and axe accessibility tests against the production build
-- `lighthouserc.json`: Lighthouse CI budgets (LCP < 2.5s, CLS < 0.1, TBT < 200ms, performance >= 90)
+- `lighthouserc.json`: Lighthouse CI budgets. LCP < 2.5s, CLS < 0.1 and performance >= 90 fail CI. TBT < 200ms only warns: on GitHub runners it swings 150-560ms for the same commit, and this check gates production deploys. The performance score already weighs TBT at 30%.
 - `.nvmrc`: Node version for CI and deploys
 
 **Files outside the four sections, and why**

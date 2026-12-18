@@ -144,9 +144,11 @@ export function CursorFollowHero({
           <p className="mb-6 text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ash sm:text-xs sm:tracking-[0.3em]">{eyebrow}</p>
         )}
         <h2
-          aria-label={text}
           className="flex flex-wrap justify-center font-sans text-[clamp(2.5rem,12.5vw,4rem)] font-semibold uppercase leading-[0.9] tracking-tighter text-cream md:text-[11vw] md:leading-[0.85]"
         >
+          {/* The only real text. The letters below are drawn by CSS (::before), so screen readers,
+              crawlers and copy-paste all get "See it. Fix it.", not one letter per span. */}
+          <span className="sr-only">{text}</span>
           {lines.map(({ chars, start }, w) => (
             <span
               key={w}
@@ -162,9 +164,8 @@ export function CursorFollowHero({
                       if (el) lettersRef.current[i] = el;
                     }}
                     className="cf-letter inline-block"
-                  >
-                    {ch}
-                  </span>
+                    data-ch={ch}
+                  />
                 );
               })}
             </span>
