@@ -21,7 +21,9 @@ export function SmoothScroll() {
       touchMultiplier: 1,
       syncTouch: false, // phones keep native touch scrolling
     });
-    lenis.stop(); // hero is still closed
+    // The hero starts closed on desktop only. Under 768px it opens on mount (see
+    // scroll-expansion-hero), possibly before this listener exists, so never stop there.
+    if (!window.matchMedia("(max-width: 767px)").matches) lenis.stop();
 
     const opened = () => lenis.start();
     const closed = () => {

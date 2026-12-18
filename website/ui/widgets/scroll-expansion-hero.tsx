@@ -11,7 +11,10 @@
 // listeners that own scroll pre-expand are fully detached once expanded, leaving Lenis
 // as the only thing driving scroll; a separate passive listener just watches for
 // "scrolling up at the very top" to re-collapse, and never preventDefaults.
-// Use it once, as the first section of the page. It holds page scroll until expanded.
+// v5: phones (under 768px) skip the effect. The hero starts open and stacks headline,
+// video and CTAs in normal flow, because a scroll-locked intro on a phone took several
+// screens of swiping to reveal a video too small to read.
+// Use it once, as the first section of the page. On desktop it holds page scroll until expanded.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
@@ -55,7 +58,6 @@ function ScrollExpandMedia({
   const progressRef = useRef(0);
   const expandedRef = useRef(false);
   const mobileRef = useRef(false);
-  const vwRef = useRef(0);
   const touchY = useRef(0);
   const touchLastT = useRef(0);
   const touchVelocity = useRef(0); // px/ms of finger travel, +ve = opening direction
@@ -71,12 +73,11 @@ function ScrollExpandMedia({
   const tailRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // 16:9 on phones (a portrait frame cropped a wide demo to a vertical slice).
     const applyProgress = (p: number) => {
-      const wideW = Math.max(280, vwRef.current * 0.92);
-      const w = mobileRef.current ? 280 + p * (wideW - 280) : 300 + p * 1250;
-      const h = mobileRef.current ? Math.round(w * (9 / 16)) : 400 + p * 400;
-      const shift = p * (mobileRef.current ? 180 : 150);
+      const w = 300 + p * 1250;
+      const h = 400 + p * 400;
+      // phones: the layout is static (CSS below), so the title never slides away
+      const shift = mobileRef.current ? 0 : p * 150;
       if (boxRef.current) {
         boxRef.current.style.width = `${w}px`;
         boxRef.current.style.height = `${h}px`;
@@ -152,6 +153,7 @@ function ScrollExpandMedia({
     };
     const collapse = (to = 0.98) => {
       // stay just below 1, otherwise set() would re-open the hero straight away
+      if (mobileRef.current) return; // phones never re-close the hero
       cancelFinish();
       if (expandedRef.current) window.dispatchEvent(new Event(SCROLL_EVENTS.collapsed));
       expandedRef.current = false;
@@ -245,13 +247,13 @@ function ScrollExpandMedia({
     const expand = () => set(1);
     const resize = () => {
       mobileRef.current = window.innerWidth < 768;
-      vwRef.current = window.innerWidth;
+      if (mobileRef.current && !expandedRef.current) set(1);
       applyProgress(progressRef.current);
     };
 
     const nonPassive = { passive: false } as const;
     const passive = { passive: true } as const;
-    resize();
+    resize(); // opens the hero straight away on phones
     if (reduce) set(1);
     sync();
 
@@ -280,10 +282,10 @@ function ScrollExpandMedia({
         </div>
 
         <div className="container relative z-10 mx-auto flex flex-col items-center">
-          <div className="relative flex h-[100svh] w-full flex-col items-center justify-center">
+          <div className="relative flex h-[100svh] w-full flex-col items-center justify-center max-md:h-auto max-md:gap-8 max-md:px-4 max-md:pb-2 max-md:pt-28">
             <div
               ref={boxRef}
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl"
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl max-md:static max-md:order-2 max-md:aspect-video max-md:h-auto! max-md:w-full! max-md:translate-none"
               style={{ width: 300, height: 400, maxWidth: "95vw", maxHeight: "85vh", boxShadow: "0 0 50px rgba(0,0,0,.35)" }}
             >
               <div className="relative h-full w-full overflow-hidden rounded-2xl">
@@ -292,14 +294,14 @@ function ScrollExpandMedia({
                 <div ref={dimOverlayRef} className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 0.6 }} />
               </div>
               <div className={`relative z-10 mt-4 flex flex-col items-center text-center ${textClassName}`}>
-                {date && <p ref={dateRef} className="text-2xl">{date}</p>}
+                {date && <p ref={dateRef} className="text-2xl max-md:text-base max-md:text-ash">{date}</p>}
                 {scrollToExpand && (
-                  <p ref={scrollHintRef} className="font-medium opacity-70">{scrollToExpand}</p>
+                  <p ref={scrollHintRef} className="font-medium opacity-70 max-md:hidden">{scrollToExpand}</p>
                 )}
               </div>
             </div>
 
-            <h1 className={`relative z-10 flex flex-col items-center gap-4 px-6 text-center text-[clamp(2rem,9vw,3rem)] leading-none tracking-tight md:text-7xl lg:text-8xl ${textClassName}`}>
+            <h1 className={`relative z-10 flex flex-col items-center gap-4 px-6 text-center text-[clamp(2.25rem,10vw,3rem)] leading-none tracking-tight max-md:gap-2 max-md:px-0 md:text-7xl lg:text-8xl ${textClassName}`}>
               <span ref={leadRef} className="block">{titleLead}</span>
               <span ref={tailRef} className="block">{titleTail}</span>
             </h1>
@@ -315,7 +317,7 @@ function ScrollExpandMedia({
             )}
           </div>
 
-          <div className="w-full px-6 py-6 transition-opacity duration-700 md:px-16 lg:py-16" style={{ opacity: expanded ? 1 : 0 }}>
+          <div className="w-full px-6 py-6 transition-opacity duration-700 max-md:pt-14 max-md:opacity-100! md:px-16 lg:py-16" style={{ opacity: expanded ? 1 : 0 }}>
             {children}
           </div>
         </div>

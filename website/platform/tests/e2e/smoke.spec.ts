@@ -29,3 +29,11 @@ test("icon and social image are served", async ({ page, request }) => {
     expect((await request.get(new URL(url!, page.url()).pathname)).status(), sel).toBe(200);
   }
 });
+
+test("phones: the hero starts open, with headline and dashboard on the first screen", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout only");
+  await page.goto("/");
+  await expect(page.locator("h1")).toBeInViewport();
+  await expect(page.locator("main video").first()).toBeInViewport();
+  await expect(page.getByRole("button", { name: /skip intro/i })).toHaveCount(0);
+});
